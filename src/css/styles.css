@@ -128,3 +128,46 @@ h1 em, .eyebrow { color: #927013; }
 input[type="range"] { accent-color: #b58a14; }
 #play-years { background: #dfba38; border-color: #dfba38; color: #302600; }
 #play-years:hover { background: #cba32a; }
+
+/* Q1 / Q2: reuse the existing page width, type, colors, and spacing. */
+.search-controls { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .7fr) auto; gap: 1rem; align-items: end; margin-top: 2rem; }
+.field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.field select, .field input { width: 100%; min-width: 0; }
+input[type="search"] { font: inherit; border: 1px solid #d2e0db; border-radius: 9px; padding: .75rem 1rem; background: #fff; color: #243f3a; }
+.chart-panel { margin-top: 1.5rem; padding: 1.25rem; background: rgba(255,255,255,.65); border: 1px solid #d2ddda; border-radius: 16px; }
+#search-chart svg { font-size: 13px; }
+.search-year { cursor: pointer; }
+.search-year:hover { fill: #927013; }
+.results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.results-heading h3 { margin: 0; font-size: 1.1rem; }
+.results-heading span, #search-status, #completion-status { color: #48635d; font-size: .9rem; }
+#recall-results { margin-top: .8rem; }
+#recall-results table { table-layout: fixed; }
+#recall-results th:nth-child(1) { width: 13%; } #recall-results th:nth-child(2) { width: 43%; }
+#recall-results th:nth-child(3) { width: 27%; }
+#recall-results caption { text-align: left; padding: .7rem; color: #52625e; font-size: .875rem; }
+#recall-results small { display: block; margin-top: .25rem; color: #627574; }
+.recall-link { padding: 0; border: 0; background: transparent; color: #795b0a; text-align: left; line-height: 1.5; font-size: .9rem; }
+.recall-link:hover { text-decoration: underline; }
+.pagination { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.empty-state { padding: 2rem 1rem; text-align: center; }
+.completion-axis, .completion-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 65px; gap: 1.2rem; align-items: center; }
+.completion-axis { font-size: .8rem; color: #52625e; padding: .5rem .75rem 1rem; }
+.completion-axis > div { display: flex; justify-content: space-between; }
+.completion-row { width: 100%; border: 0; border-bottom: 1px solid #dce5e0; border-radius: 0; padding: 1rem .75rem; background: transparent; text-align: left; font-weight: 400; }
+.completion-row:hover { background: #edf3ef; }
+.completion-label strong { display: block; font-size: .9rem; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+.completion-label small { display: block; color: #627574; font-size: .8rem; line-height: 1.5; margin-top: .3rem; }
+.completion-plot { position: relative; height: 28px; background: repeating-linear-gradient(90deg, #d7e1dc 0, #d7e1dc 1px, transparent 1px, transparent 25%); border-right: 1px solid #d7e1dc; }
+.completion-stem { position: absolute; top: 13px; left: 0; width: var(--rate); height: 3px; background: #438077; }
+.completion-dot { position: absolute; top: 8px; left: var(--rate); width: 12px; height: 12px; border-radius: 50%; background: #927013; transform: translateX(-50%); }
+.completion-value { text-align: right; color: #795b0a; font-weight: 700; font-size: .9rem; }
+dialog { width: min(760px, calc(100% - 2rem)); max-height: 85vh; border: 1px solid #d2ddda; border-radius: 20px; padding: 2rem; background: #f8faf9; color: #202a30; box-shadow: 0 20px 80px #173f3c33; }
+dialog::backdrop { background: #202a3099; }
+.detail-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+#detail-content h2 { font-size: 2rem; margin-top: 1.5rem; }
+#detail-content h3 { font-size: 1rem; margin: 1.5rem 0 .4rem; }
+#detail-content p { overflow-wrap: anywhere; }
+.detail-meta { font-size: .9rem; }
+@media (max-width: 850px) { .search-controls { grid-template-columns: 1fr 1fr; } .nav-links { gap: .85rem; } }
+@media (max-width: 600px) { .search-controls { grid-template-columns: 1fr; } .masthead { height: auto; padding-block: 1rem; flex-wrap: wrap; gap: 1rem; } .nav-links { flex-wrap: wrap; } .chart-panel { padding: .75rem; } .completion-axis, .completion-row { grid-template-columns: minmax(0, 1fr) 65px; gap: .6rem; } .completion-label { grid-column: 1 / -1; } .completion-axis { display: none; } .completion-plot { grid-column: 1; } dialog { padding: 1.25rem; } }

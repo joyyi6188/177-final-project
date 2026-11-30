@@ -1,5 +1,5 @@
 {
-  "input_file": "export(1).csv",
+  "input_file": "export.csv",
   "recall_records": 30428,
   "unique_recall_ids": 30428,
   "date_min": "1966-01-19",
@@ -34,6 +34,7 @@
     "Both": 2
   },
   "quality_checks": {
+    "completion_missing": 18642,
     "description_missing": 2401,
     "consequence_missing": 4888,
     "corrective_action_missing": 2388,
@@ -41,7 +42,8 @@
     "do_not_drive": 213,
     "park_outside": 106,
     "zero_affected": 49,
-    "completion_missing": 18642
+    "completion_reported": 11783,
+    "completion_invalid": 3
   },
   "rules": {
     "unit_of_observation": "one NHTSA recall campaign per recall_id",

@@ -11,6 +11,7 @@ import collections
 import csv
 import datetime as dt
 import json
+import math
 import pathlib
 import re
 from urllib.parse import urlparse
@@ -51,7 +52,8 @@ def component_group(raw):
 
 def write_csv(path, data, headers):
     with path.open('w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=headers, extrasaction='ignore')
+        writer = csv.DictWriter(f, fieldnames=headers, extrasaction='ignore',
+                                lineterminator='\n' if path.name == 'recalls_clean.csv' else '\r\n')
         writer.writeheader()
         writer.writerows(data)
 
@@ -108,6 +110,20 @@ def prepare(input_path, output_dir):
             manufacturer = r['Manufacturer']
             comp = component_group(r['Component'])
             search_text = ' '.join(filter(None, [r['Subject'], r['Recall Description']])).casefold()
+            completion_raw = r.get('Completion Rate % (Blank - Not Reported)', '')
+            completion_status = 'missing'
+            completion_rate = ''
+            if completion_raw:
+                try:
+                    value = float(completion_raw.replace(',', ''))
+                    if math.isfinite(value) and 0 <= value <= 100:
+                        completion_rate = value
+                        completion_status = 'reported'
+                    else:
+                        completion_status = 'invalid'
+                except ValueError:
+                    completion_status = 'invalid'
+            quality['completion_' + completion_status] += completion_status != 'missing'
             out = {
                 'recall_id': rid, 'date': date.isoformat(), 'year': date.year,
                 'manufacturer': manufacturer, 'manufacturer_search_key': manufacturer.casefold(),
@@ -118,6 +134,8 @@ def prepare(input_path, output_dir):
                 'corrective_action': r['Corrective Action'], 'recall_url': recall_url,
                 'do_not_drive': str(dnd).lower(), 'park_outside': str(park).lower(),
                 'advisory_group': advisory,
+                'completion_rate_raw': completion_raw, 'completion_rate': completion_rate,
+                'completion_rate_status': completion_status,
             }
             parsed.append(out)
             counts['rows'] += 1

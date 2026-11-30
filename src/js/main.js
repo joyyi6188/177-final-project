@@ -5,7 +5,7 @@ async function showAdvisoryExplorer() {
   const container = document.querySelector('#advisory-explorer');
   const select = document.querySelector('#warning-type');
   try {
-    const records = await d3.csv(base + 'recalls_clean.csv');
+    const records = await loadRecallRecords();
     const flagged = records.filter(r => r.do_not_drive === 'true' || r.park_outside === 'true');
     const years = d3.range(d3.min(flagged, r => +r.year), d3.max(flagged, r => +r.year) + 1);
     const max = d3.max(['do_not_drive', 'park_outside'], field => d3.max(Array.from(d3.rollup(flagged.filter(r => r[field] === 'true'), v => v.length, r => `${r.component_group}|${r.year}`).values())));

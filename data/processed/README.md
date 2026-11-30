@@ -11,10 +11,10 @@ The original CSV is preserved. No original records are removed. A row is a recal
 ## Files and chart use
 
 - `recalls_clean.csv`: 30,428 cleaned recall records with fields for manufacturer/model-keyword search, interactive recall selection, descriptions, official links, affected units, component grouping, and advisories. Model search uses a **case-insensitive text search on Subject and Recall Description**, not a verified year/make/model match.
-- `annual_totals.csv`: year and count across ALL recall types and manufacturers (Q2).
+- `annual_totals.csv`: year and count across ALL recall types and manufacturers (supporting annual summary; not the completion-rate input).
 - `year_component_counts.csv`: year × grouped component counts across ALL recall types and manufacturers (Q3).
-- `manufacturer_year_component_counts.csv`: manufacturer × year × component counts for manufacturer filter, all recall types (Q2/Q3).
-- `type_manufacturer_year_component_counts.csv`: recall type × manufacturer × year × component counts. **Preferred input** for combined manufacturer and recall-type filters (Q2/Q3); aggregate filtered rows by year as necessary.
+- `manufacturer_year_component_counts.csv`: manufacturer × year × component counts for manufacturer filter, all recall types (Q3).
+- `type_manufacturer_year_component_counts.csv`: recall type × manufacturer × year × component counts. **Preferred input** for combined manufacturer and recall-type filters (Q3); aggregate filtered rows by year as necessary.
 - `advisory_year_counts.csv`: year × mutually exclusive advisory group counts, all manufacturers and types (Q4).
 - `manufacturer_year_advisory_counts.csv`: manufacturer × year × advisory group counts, all recall types (Q4).
 - `type_manufacturer_year_advisory_counts.csv`: recall type × manufacturer × year × advisory group counts for combined filters (Q4).
@@ -42,4 +42,16 @@ The original CSV is preserved. No original records are removed. A row is a recal
 
 ## UI suggestion
 
-Shared manufacturer (`All` default), recall-type, and year filters. Q1 search returns grouped clickable recall markers (e.g. circle packing or timeline), Q2 a year series, Q3 a component category series or heatmap, Q4 urgency advisory composition and trend. For one selected recall open a compact detail panel on click. Avoid interpreting the number of unique companies as unique car brands.
+Shared manufacturer (`All` default), recall-type, and year filters. Q1 search returns grouped clickable recall markers (e.g. circle packing or timeline), Q2 a lowest-reported-completion ranking, Q3 a component category series or heatmap, Q4 urgency advisory composition and trend. For one selected recall open a compact detail panel on click. Avoid interpreting the number of unique companies as unique car brands.
+
+## Completion rates (Q2)
+
+`recalls_clean.csv` now includes:
+
+- `completion_rate_raw`: original reported text after whitespace trimming.
+- `completion_rate`: numeric percentage in [0, 100], or blank when missing/invalid.
+- `completion_rate_status`: `reported`, `missing`, or `invalid`.
+
+There are 11,783 valid reported rates, 18,642 missing rates, and 3 invalid rates in the current export. Reported zero is valid. Missing/invalid rates remain in the campaign data and are excluded only from the completion ranking. Dates shown are recall report dates, not completion-rate update dates.
+
+The source is now regenerated from `data/raw/export.csv`; the quality report records this filename. All pre-existing campaign fields and aggregate values were retained.

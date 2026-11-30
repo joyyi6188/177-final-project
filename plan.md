@@ -166,12 +166,12 @@ python3 scripts/prepare_recalls.py data/raw/export.csv --out data/processed
 
 ### Current gaps to address before final integration
 
-- **Q2 is not ready in the processed data:** the script counts blank completion rates for the quality report but does not export or validate completion percentages. Add the raw value, parsed rate, and missing/invalid status before building Q2. Do not treat missing rates as zero.
+- **Q2 completion fields are now implemented:** the script exports the raw value, valid parsed percentage, and reported/missing/invalid status. Q1/Q2 have an integrated first implementation in `src/js/recall-explorer.js`; browser review is still required.
 - The campaign CSV also omits the original manufacturer campaign number. The raw file remains available if this field is needed.
 - The proposed camelCase frontend schema above differs from the existing snake_case CSV headers; agree on a loading adapter or update the contract before integration.
 - Existing aggregates cannot support arbitrary model-keyword filtering or all combinations of component and advisory filters. Recompute counts from matching campaign-level records for those cases; do not use an aggregate that lacks a selected filter dimension.
-- `data/processed/README.md` still describes the earlier Q2 annual-count question and needs updating when the Q2 completion fields are implemented.
-- The saved quality report names `export(1).csv` as its input, while the documented command uses `export.csv`. Verify provenance before claiming that report was generated from the current file; no regeneration was performed during this planning update.
+- `data/processed/README.md` documents the new completion fields and the current Q2 ranking.
+- Data has been regenerated from `export.csv`; the quality report records that input filename. All pre-existing processed campaign fields were checked against the previous committed version and remained unchanged.
 
 ## Implementation milestones
 
