@@ -171,3 +171,253 @@ dialog::backdrop { background: #202a3099; }
 .detail-meta { font-size: .9rem; }
 @media (max-width: 850px) { .search-controls { grid-template-columns: 1fr 1fr; } .nav-links { gap: .85rem; } }
 @media (max-width: 600px) { .search-controls { grid-template-columns: 1fr; } .masthead { height: auto; padding-block: 1rem; flex-wrap: wrap; gap: 1rem; } .nav-links { flex-wrap: wrap; } .chart-panel { padding: .75rem; } .completion-axis, .completion-row { grid-template-columns: minmax(0, 1fr) 65px; gap: .6rem; } .completion-label { grid-column: 1 / -1; } .completion-axis { display: none; } .completion-plot { grid-column: 1; } dialog { padding: 1.25rem; } }
+
+/* Explain incompatible text filters without inventing model ownership. */
+.search-guidance { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid #bca24a; border-radius: 12px; background: #faf6e8; color: #493c17; }
+.search-guidance[hidden] { display: none; }
+.search-guidance p { color: #635739; margin: .65rem 0; font-size: .9rem; }
+.guidance-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.guidance-actions button { font-size: .875rem; text-align: left; white-space: normal; }
+
+/* Searchable manufacturer selector; same dimensions as adjacent controls. */
+.manufacturer-field { position: relative; }
+.manufacturer-picker { position: relative; }
+#manufacturer-search { width: 100%; min-width: 0; font: inherit; padding: .75rem 2.8rem .75rem 1rem; border: 1px solid #d2e0db; border-radius: 9px; background: #fff; color: #243f3a; }
+#manufacturer-toggle { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 2.6rem; padding: 0; border: 0; background: transparent; }
+#manufacturer-options { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; z-index: 20; max-height: 300px; overflow-y: scroll; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: #7a9188 #edf1ef; border: 1px solid #b5c9bf; border-radius: 9px; background: #fff; box-shadow: 0 10px 30px #202a3026; overscroll-behavior: contain; }
+#manufacturer-options[hidden] { display: none; }
+#manufacturer-options::-webkit-scrollbar { width: 14px; }
+#manufacturer-options::-webkit-scrollbar-track { background: #edf1ef; border-radius: 8px; }
+#manufacturer-options::-webkit-scrollbar-thumb { background: #7a9188; border: 3px solid #edf1ef; border-radius: 8px; min-height: 35px; }
+.manufacturer-option { padding: .75rem 1rem; cursor: pointer; overflow-wrap: anywhere; font-size: .95rem; }
+.manufacturer-option:hover, .manufacturer-option.keyboard-active { background: #edf3ef; }
+.manufacturer-option[aria-selected="true"] { font-weight: 700; color: #795b0a; background: #faf6e8; }
+.manufacturer-count { position: absolute; top: calc(100% + .25rem); font-size: .75rem; color: #52625e; }
+.manufacturer-empty { padding: .75rem 1rem; font-size: .9rem; }
+
+#search-recalls { background: #dfba38; border-color: #dfba38; color: #302600; }
+#search-recalls:hover { background: #cba32a; }
+.search-submit-status { color: #48635d; font-size: .9rem; margin: 1rem 0; }
+
+/* Q1/Q2 visual-first campaign map and compact details. */
+#recall-results.q12-campaign-map { margin-top: 1rem; }
+.q12-dot-legend { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-bottom: 1rem; color: #48635d; font-size: .875rem; }
+.q12-dot-legend > span { display: inline-flex; align-items: center; gap: .3rem; }
+.q12-dot-legend svg { width: 24px; height: 24px; flex: none; }
+.q12-timeline-scroll { max-height: 580px; overflow: auto; border: 1px solid #d2ddda; border-radius: 14px; background: #f5f8f6; scrollbar-gutter: stable; }
+.q12-timeline-scroll svg { width: auto; min-width: 100%; font-size: 13px; }
+.q12-component-label { fill: #354e47; font-size: 13px; font-weight: 600; }
+.q12-campaign-dot { cursor: pointer; }
+.q12-campaign-dot:hover, .q12-campaign-dot:focus { stroke: #202a30; stroke-width: 2.5; outline: none; }
+.q12-dot-readout { min-height: 2.8em; font-size: .875rem; color: #48635d; margin: .6rem 0 0; }
+#recall-detail .q12-detail-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.3rem 0; }
+#recall-detail .q12-metric { display: flex; flex-direction: column; gap: .45rem; background: #eaf0ed; border-radius: 12px; padding: 1rem; }
+#recall-detail .q12-metric:last-child { grid-column: 1 / -1; }
+#recall-detail .q12-metric > span, #recall-detail .q12-metric small { color: #52625e; font-size: .8rem; }
+#recall-detail .q12-metric strong { font-size: 1.5rem; color: #354e47; }
+#recall-detail meter { width: 100%; height: 1rem; accent-color: #438077; }
+#recall-detail meter::-webkit-meter-optimum-value { background: #438077; }
+#recall-detail .q12-detail-advisory { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
+#recall-detail .q12-detail-advisory svg { width: 30px; height: 30px; }
+#recall-detail .q12-detail-advisory small { color: #52625e; }
+#recall-detail .q12-original { margin: 1.3rem 0; border-top: 1px solid #d2ddda; border-bottom: 1px solid #d2ddda; padding: 1rem 0; }
+#recall-detail .q12-original summary { cursor: pointer; font-weight: 600; color: #795b0a; }
+#recall-detail .q12-original p { font-size: .9rem; line-height: 1.6; }
+#recall-detail .q12-official { display: inline-block; font-size: .9rem; font-weight: 600; padding: .5rem 0; }
+@media (max-width: 600px) { #recall-detail .q12-detail-metrics { grid-template-columns: 1fr; } }
+
+/* Q1 buyer flow: component overview → campaigns → verification. */
+#recall-search .q12-short-hint { font-size: .875rem; color: #52625e; }
+#recall-search .q12-component-chart { display: grid; gap: .35rem; margin: 1rem 0 2rem; padding: 1rem; background: #ffffff77; border-radius: 16px; }
+#recall-search .q12-component-chart:empty { display: none; }
+#recall-search .q12-component-bar { display: grid; grid-template-columns: minmax(140px, 25%) 1fr 3rem; align-items: center; gap: 1rem; background: transparent; border: 1px solid transparent; padding: .65rem; text-align: left; font-weight: 400; }
+#recall-search .q12-component-bar:hover { background: #eaf0ed; }
+#recall-search .q12-component-bar[aria-pressed="true"] { border-color: #927013; background: #faf6e8; }
+#recall-search .q12-bar-name { font-size: .9rem; }
+#recall-search .q12-bar-track { height: 19px; background: #dfe8e2; border-radius: 4px; overflow: hidden; }
+#recall-search .q12-bar-fill { display: block; height: 100%; background: #438077; }
+#recall-search .q12-component-bar[aria-pressed="true"] .q12-bar-fill { background: #927013; }
+#recall-search .q12-bar-count { text-align: right; }
+#recall-results.q12-campaign-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+#recall-search .q12-campaign-card { display: flex; flex-direction: column; align-items: stretch; gap: .7rem; padding: 1.1rem; background: #ffffffaa; text-align: left; }
+#recall-search .q12-campaign-card:hover { background: #fff; border-color: #927013; }
+#recall-search .q12-campaign-card small { color: #52625e; font-size: .8rem; }
+#recall-search .q12-campaign-card strong { font-size: .95rem; line-height: 1.4; }
+#recall-search .q12-card-progress { display: flex; align-items: center; gap: .75rem; margin-top: auto; font-size: .8rem; color: #52625e; }
+#recall-search .q12-mini-track { width: 30%; height: 7px; background: #dbe3de; border-radius: 5px; overflow: hidden; flex: none; }
+#recall-search .q12-mini-track > span { display: block; height: 100%; background: #438077; }
+#recall-search .q12-campaign-card .q12-card-warning { color: #a7372d; }
+#recall-detail .q12-buyer-check { margin-top: 1rem; background: #faf6e8; border-left: 3px solid #927013; padding: .8rem 1rem; }
+#recall-detail .q12-buyer-check p { font-size: .9rem; margin: .4rem 0; }
+#recall-detail .q12-buyer-check small { color: #52625e; }
+@media (max-width:600px) { #recall-results.q12-campaign-cards { grid-template-columns: 1fr; } #recall-search .q12-component-bar { grid-template-columns: minmax(100px,38%) 1fr 2rem; gap: .5rem; padding: .5rem 0; } }
+
+/* Q1 component composition: area, rather than a second bar chart. */
+#recall-search .q12-component-chart { display: block; }
+#recall-search .q12-treemap { position: relative; width: 100%; }
+#recall-search .q12-treemap-tile { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .4rem; border: 2px solid transparent; border-radius: 9px; color: white; padding: .65rem; overflow: hidden; text-align: left; }
+#recall-search .q12-treemap-tile strong { font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1; }
+#recall-search .q12-treemap-tile span { font-size: .875rem; line-height: 1.2; overflow-wrap: anywhere; }
+#recall-search .q12-treemap-tile:hover { filter: brightness(1.08); }
+#recall-search .q12-treemap-tile[aria-pressed="true"] { border-color: #fff; box-shadow: inset 0 0 0 3px #202a30; }
+#recall-search .q12-treemap-key { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+#recall-search .q12-treemap-key button { display: inline-flex; gap: .45rem; align-items: center; padding: .4rem .6rem; font-size: .8rem; font-weight: 400; text-align: left; }
+#recall-search .q12-treemap-key i { width: .7rem; height: .7rem; flex: none; border-radius: 2px; }
+#recall-search .q12-treemap-key button[aria-pressed="true"] { border-color: #795b0a; background: #faf6e8; }
+
+/* Q1/Q2 car-system explorer. Scoped to preserve the teammate's views. */
+#recall-search .q12-component-chart { position: relative; }
+#recall-search .q12-car-diagram { position: relative; width: 100%; }
+#recall-search .q12-car-art { width: 100%; font-size: 14px; }
+#recall-search .q12-car-hotspot { position: absolute; transform: translate(-50%,-50%); display: flex; align-items: center; gap: .5rem; padding: .55rem .7rem; border: 1px solid #c6d7cc; box-shadow: 0 3px 12px #304a4310; font-size: .85rem; white-space: nowrap; }
+#recall-search .q12-car-hotspot strong, #recall-search .q12-car-extra strong { display: grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem; background: #e4eee7; border-radius: 50%; color: #315f50; font-size: .8rem; }
+#recall-search .q12-car-hotspot[aria-pressed="true"], #recall-search .q12-car-extra[aria-pressed="true"] { border-color: #927013; background: #faf6e8; }
+#recall-search .q12-car-other { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border-top: 1px solid #d2ddda; padding-top: 1rem; }
+#recall-search .q12-car-other > small { color: #52625e; margin-right: .4rem; }
+#recall-search .q12-car-extra { display: flex; align-items: center; gap: .5rem; padding: .4rem .65rem; font-size: .8rem; font-weight: 400; }
+#recall-search .q12-component-popup { position: absolute; z-index: 25; right: 1.2rem; top: 1.2rem; width: min(400px, calc(100% - 2.4rem)); max-height: 520px; overflow: auto; padding: 1.1rem; border: 1px solid #b6c9bf; border-radius: 14px; background: #f8faf8; box-shadow: 0 12px 45px #203b4033; }
+#recall-search .q12-popup-header { display: flex; justify-content: space-between; gap: .8rem; align-items: center; }
+#recall-search .q12-popup-header button { font-size: .8rem; padding: .4rem .6rem; }
+#recall-search .q12-popup-meta { font-size: .8rem; line-height: 1.5; margin: .75rem 0; }
+#recall-search .q12-component-popup > small { font-size: .8rem; color: #52625e; }
+#recall-search .q12-popup-row { display: flex; flex-direction: column; width: 100%; gap: .3rem; margin: .5rem 0; text-align: left; padding: .7rem; font-weight: 400; }
+#recall-search .q12-popup-row > span:first-child { font-size: .85rem; line-height: 1.4; }
+#recall-search .q12-popup-row small { color: #52625e; font-size: .75rem; }
+#recall-search .q12-popup-progress { display: flex; align-items: center; gap: .75rem; }
+#recall-search .q12-popup-track { display: block; position: relative; flex: 1; height: 14px; margin-inline: 5px; background: linear-gradient(#d7e3dc,#d7e3dc) center / 100% 3px no-repeat; }
+#recall-search .q12-popup-track i { position: absolute; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #927013; transform: translateX(-50%); }
+#recall-search .q12-popup-progress strong { font-size: .8rem; min-width: 4rem; text-align: right; }
+#recall-search .q12-popup-more { margin-top: .8rem; font-size: .8rem; padding: .6rem; width: 100%; }
+@media (max-width:700px) {
+ #recall-search .q12-car-hotspot { padding: .3rem; gap: .2rem; font-size: .65rem; }
+ #recall-search .q12-car-hotspot strong { min-width: 1.1rem; height: 1.1rem; font-size: .65rem; }
+ #recall-search .q12-component-popup { position: relative; top: auto; right: auto; width: 100%; max-height: none; margin-top: 1rem; }
+}
+
+#recall-search .q12-car-context { display: flex; flex-direction: column; gap: .35rem; padding: .5rem .5rem 1rem; border-bottom: 1px solid #d2ddda; }
+#recall-search .q12-car-context strong { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.65rem; font-weight: 400; color: #354e47; }
+#recall-search .q12-car-context span { font-size: .875rem; color: #48635d; overflow-wrap: anywhere; }
+#recall-search .q12-car-context small { font-size: .8rem; color: #52625e; }
+
+/* One final dialog for a selected system: no nested record popups. */
+#recall-detail .q12-final-chart { margin: 1rem 0; }
+#recall-detail .q12-final-chart svg { font-size: 13px; color: #354e47; }
+#recall-detail .q12-final-chart-row { cursor: pointer; }
+#recall-detail .q12-final-chart-row:hover rect, #recall-detail .q12-final-chart-row:focus rect { stroke: #927013; stroke-width: 2; }
+#recall-detail .q12-final-selection { display: flex; flex-direction: column; gap: .5rem; }
+#recall-detail .q12-final-selection select { width: 100%; min-width: 0; }
+#recall-detail .q12-final-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#recall-detail .q12-final-nav button { padding: .4rem .7rem; font-size: .85rem; }
+#recall-detail .q12-final-record > small { color: #52625e; }
+#recall-detail .q12-final-record .q12-metric:last-child { grid-column: auto; }
+#recall-detail .q12-final-flag { font-size: .85rem; font-weight: 600; }
+#recall-detail .q12-final-note { font-size: .8rem; margin-bottom: 0; }
+
+/* Minimal final system popup: each campaign is a static dot-chart row. */
+#recall-detail .q12-simple-completion { margin: 1rem 0; }
+#recall-detail .q12-simple-axis { display: flex; justify-content: space-between; margin-right: 6.5rem; color: #52625e; font-size: .8rem; padding: .5rem 0; }
+#recall-detail .q12-simple-rows { max-height: 52vh; overflow-y: auto; scrollbar-gutter: stable; }
+#recall-detail .q12-simple-row { padding: .9rem .35rem .9rem 0; border-bottom: 1px solid #d2ddda; }
+#recall-detail .q12-simple-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: .9rem; line-height: 1.4; }
+#recall-detail .q12-simple-row > small { display: block; margin: .25rem 0 .65rem; font-size: .8rem; color: #52625e; }
+#recall-detail .q12-simple-plot { display: grid; grid-template-columns: minmax(0,1fr) 6rem; align-items: center; gap: .5rem; }
+#recall-detail .q12-simple-track { position: relative; height: 24px; margin-inline: 6px; background: linear-gradient(#cadbd0,#cadbd0) center / 100% 3px no-repeat; }
+#recall-detail .q12-simple-track i { position: absolute; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #927013; transform: translateX(-50%); }
+#recall-detail .q12-simple-plot strong { text-align: right; font-size: .85rem; color: #795b0a; }
+#recall-detail .q12-source-link { padding: .1rem .4rem; font-size: 1rem; flex: none; }
+
+/* Stronger completion comparisons, always on the same 0–100% scale. */
+#recall-detail .q12-simple-axis { margin-right: 8rem; font-size: .875rem; font-weight: 600; }
+#recall-detail .q12-simple-row { padding-block: 1.15rem; }
+#recall-detail .q12-simple-plot { grid-template-columns: minmax(0,1fr) 7.5rem; }
+#recall-detail .q12-simple-track { height: 32px; background: repeating-linear-gradient(90deg, #bdcdc3 0, #bdcdc3 1px, transparent 1px, transparent 25%); border-right: 1px solid #bdcdc3; }
+#recall-detail .q12-simple-track::before { content: ''; position: absolute; top: 10px; left: 0; right: 0; height: 12px; border-radius: 6px; background: #dce7df; }
+#recall-detail .q12-completion-fill { position: absolute; left: 0; top: 10px; height: 12px; background: #438077; border-radius: 6px; }
+#recall-detail .q12-simple-track i { width: 18px; height: 18px; top: 7px; border: 2px solid #fff; box-shadow: 0 0 0 1px #795b0a; }
+#recall-detail .q12-simple-plot strong { font-size: 1.7rem; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+#recall-detail .q12-simple-track.q12-rate-unavailable { opacity: .4; }
+#recall-detail .q12-simple-plot .q12-rate-unavailable-label { font-size: .85rem; color: #52625e; letter-spacing: normal; }
+@media (max-width: 480px) {
+ #recall-detail .q12-simple-plot { grid-template-columns: minmax(0,1fr) 6rem; }
+ #recall-detail .q12-simple-axis { margin-right: 6.5rem; font-size: .75rem; }
+ #recall-detail .q12-simple-plot strong { font-size: 1.35rem; }
+ #recall-detail .q12-simple-plot .q12-rate-unavailable-label { font-size: .75rem; }
+}
+
+/* Optional discovery without requiring prior model-name knowledge. */
+#recall-search .q12-keyword-field { position: relative; }
+#recall-search .q12-optional { font-weight: 400; font-size: .8rem; color: #627574; }
+#recall-search .q12-keyword-browser { position: absolute; left: 0; right: 0; top: calc(100% + .35rem); z-index: 12; font-size: .8rem; }
+#recall-search .q12-keyword-browser summary { cursor: pointer; color: #795b0a; }
+#recall-search .q12-keyword-browser[open] { border: 1px solid #d2ddda; border-radius: 10px; background: #fff; padding: .75rem; box-shadow: 0 8px 25px #203b4020; }
+#recall-search #keyword-examples { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; margin-top: .7rem; }
+#recall-search .q12-keyword-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+#recall-search #keyword-examples button { font-size: .8rem; padding: .4rem .6rem; font-weight: 400; }
+#recall-search #keyword-example-note { display: block; margin-top: .75rem; color: #52625e; line-height: 1.5; }
+
+/* Additional occupant-protection/control entry points; not a risk ranking. */
+@media (max-width:600px) {
+ #recall-search .q12-car-diagram { padding-bottom: .5rem; }
+ #recall-search .q12-car-hotspot { white-space: normal; max-width: 34%; text-align: center; }
+}
+
+/* Browse model suggestions with the same arrow treatment as Manufacturer. */
+#recall-search .q12-model-picker { position: relative; }
+#recall-search #model-query { padding-right: 2.8rem; }
+#recall-search #model-toggle { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 2.6rem; padding: 0; border: 0; background: transparent; }
+#recall-search #model-options { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; z-index: 20; max-height: 300px; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-color: #7a9188 #edf1ef; background: #fff; border: 1px solid #b5c9bf; border-radius: 9px; padding: .5rem; box-shadow: 0 10px 30px #202a3026; }
+#recall-search #model-options[hidden] { display: none; }
+#recall-search #model-options #keyword-examples { gap: 0; margin: 0; align-items: stretch; }
+#recall-search #model-options button { border: 0; border-radius: 5px; text-align: left; padding: .7rem; font-size: .95rem; }
+#recall-search #model-options button:hover, #recall-search #model-options button:focus-visible { background: #edf3ef; }
+
+#recall-search .q12-filter-compatibility { color: #795b0a; font-size: .875rem; padding: .65rem .8rem; border-left: 3px solid #bca24a; background: #faf6e8; }
+#recall-search .q12-filter-compatibility[hidden] { display: none; }
+
+/* Q1 searches vehicle recalls; only manufacturer and model are user filters. */
+#recall-search .search-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+@media (max-width: 600px) { #recall-search .search-controls { grid-template-columns: 1fr; } }
+
+/* Keep all matching categories on the illustration board; zeroes below. */
+#recall-search .q12-active-systems { border-radius: 14px; background: #eaf0ed77; padding: .25rem .5rem 1rem; }
+#recall-search .q12-car-matching-dock { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
+#recall-search .q12-car-matching-dock .q12-car-extra { background: #fff; border-color: #9eb9aa; padding: .65rem .9rem; }
+#recall-search .q12-car-other { margin-top: 1rem; }
+
+/* All categories on one stable perimeter; no secondary category collection. */
+#recall-search .q12-active-systems { padding: 1rem .25rem; }
+#recall-search .q12-car-diagram { aspect-ratio: 1.32; min-height: 560px; padding: 0; }
+#recall-search .q12-car-art { position: absolute; width: 66%; left: 17%; top: 25%; }
+#recall-search .q12-car-art g[stroke-dasharray] { display: none; }
+#recall-search .q12-car-hotspot { width: 18.5%; max-width: none; min-height: 52px; padding: .5rem; font-size: .8rem; white-space: normal; justify-content: space-between; text-align: left; }
+#recall-search .q12-car-hotspot > span { overflow-wrap: anywhere; }
+#recall-search .q12-car-hotspot strong { flex: none; }
+#recall-search .q12-car-hotspot:disabled { opacity: .55; cursor: default; }
+@media (max-width:600px) {
+ #recall-search .q12-car-diagram { min-width: 620px; min-height: 470px; }
+ #recall-search .q12-active-systems { overflow-x: auto; }
+ #recall-search .q12-car-hotspot { font-size: .75rem; min-height: 48px; }
+}
+
+/* Large car with compact system markers instead of perimeter labels. */
+#recall-search .q12-active-systems { padding: 0; overflow: visible; }
+#recall-search .q12-car-diagram { aspect-ratio: 900 / 460; min-height: 0; min-width: 0; width: 100%; }
+#recall-search .q12-car-art { position: static; width: 100%; }
+#recall-search .q12-system-dot { position: absolute; transform: translate(-50%,-50%); width: 24px; height: 24px; min-height: 0; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #87958e; box-shadow: 0 1px 5px #203b4055; z-index: 2; }
+#recall-search .q12-system-dot.has-records { background: #a67c0b; cursor: pointer; }
+#recall-search .q12-system-dot[aria-disabled="true"] { cursor: default; }
+#recall-search .q12-system-dot[aria-pressed="true"] { outline: 3px solid #354e47; outline-offset: 2px; }
+#recall-search .q12-system-dot:hover, #recall-search .q12-system-dot:focus-visible { z-index: 5; }
+#recall-search .q12-system-dot-label { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: .45rem .65rem; border-radius: 7px; background: #203b35; color: #fff; font-size: .8rem; font-weight: 400; white-space: nowrap; pointer-events: none; }
+#recall-search .q12-system-dot:hover .q12-system-dot-label, #recall-search .q12-system-dot:focus .q12-system-dot-label { display: block; }
+#recall-search .q12-system-dot-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .75rem; font-size: .85rem; }
+#recall-search .q12-dot-active-key { color: #795b0a; }
+#recall-search .q12-dot-empty-key { color: #64756b; }
+#recall-search .q12-system-dot-legend small { color: #52625e; }
+@media (max-width:600px) {
+ #recall-search .q12-active-systems { overflow-x: auto; }
+ #recall-search .q12-car-diagram { min-width: 650px; }
+}
+
+#recall-search .q12-brief-note { font-size: .8rem; color: #52625e; margin: 1.1rem 0; }
+#search-recalls.q12-search-pending { box-shadow: 0 0 0 3px #bca24a55; }
