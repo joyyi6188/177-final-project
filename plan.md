@@ -20,10 +20,14 @@ Build an interactive data visualization that helps a specific audience answer me
 
 ### Research questions
 
-1. What recalls are associated with this vehicle’s manufacturer and model description? (Owners, buyers, and dealers)
+1. when users selected a specific manufacturer and a car model, what related recall history users will see? (For car owners, buyers, and dealers)
+搜索车型和制造商，查看相关召回记录（二手车买家！）
 2. Which recall campaigns have the lowest reported completion rates?
+哪些召回有最低完成率（二手车买家
 3. Which component types—such as brakes, steering, or electrical systems—were recalled most often over time? (Buyers, insurance companies, and dealers)
+随着年代变化，哪些部件被召回最多？
 4. Which recalls include “Do Not Drive” or “Park Outside” advisories?
+建议
 
 ### Data definitions and limitations
 

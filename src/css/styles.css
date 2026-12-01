@@ -135,9 +135,6 @@ input[type="range"] { accent-color: #b58a14; }
 .field select, .field input { width: 100%; min-width: 0; }
 input[type="search"] { font: inherit; border: 1px solid #d2e0db; border-radius: 9px; padding: .75rem 1rem; background: #fff; color: #243f3a; }
 .chart-panel { margin-top: 1.5rem; padding: 1.25rem; background: rgba(255,255,255,.65); border: 1px solid #d2ddda; border-radius: 16px; }
-#search-chart svg { font-size: 13px; }
-.search-year { cursor: pointer; }
-.search-year:hover { fill: #927013; }
 .results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
 .results-heading h3 { margin: 0; font-size: 1.1rem; }
 .results-heading span, #search-status, #completion-status { color: #48635d; font-size: .9rem; }
@@ -366,6 +363,9 @@ dialog::backdrop { background: #202a3099; }
 #recall-search #model-query { padding-right: 2.8rem; }
 #recall-search #model-toggle { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 2.6rem; padding: 0; border: 0; background: transparent; }
 #recall-search #model-options { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; z-index: 20; max-height: 300px; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-color: #7a9188 #edf1ef; background: #fff; border: 1px solid #b5c9bf; border-radius: 9px; padding: .5rem; box-shadow: 0 10px 30px #202a3026; }
+#recall-search #model-options::-webkit-scrollbar { width: 14px; }
+#recall-search #model-options::-webkit-scrollbar-track { background: #edf1ef; }
+#recall-search #model-options::-webkit-scrollbar-thumb { background: #728b80; border: 3px solid #edf1ef; border-radius: 8px; }
 #recall-search #model-options[hidden] { display: none; }
 #recall-search #model-options #keyword-examples { gap: 0; margin: 0; align-items: stretch; }
 #recall-search #model-options button { border: 0; border-radius: 5px; text-align: left; padding: .7rem; font-size: .95rem; }
@@ -374,50 +374,101 @@ dialog::backdrop { background: #202a3099; }
 #recall-search .q12-filter-compatibility { color: #795b0a; font-size: .875rem; padding: .65rem .8rem; border-left: 3px solid #bca24a; background: #faf6e8; }
 #recall-search .q12-filter-compatibility[hidden] { display: none; }
 
-/* Q1 searches vehicle recalls; only manufacturer and model are user filters. */
-#recall-search .search-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-@media (max-width: 600px) { #recall-search .search-controls { grid-template-columns: 1fr; } }
-
-/* Keep all matching categories on the illustration board; zeroes below. */
-#recall-search .q12-active-systems { border-radius: 14px; background: #eaf0ed77; padding: .25rem .5rem 1rem; }
-#recall-search .q12-car-matching-dock { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
-#recall-search .q12-car-matching-dock .q12-car-extra { background: #fff; border-color: #9eb9aa; padding: .65rem .9rem; }
-#recall-search .q12-car-other { margin-top: 1rem; }
-
-/* All categories on one stable perimeter; no secondary category collection. */
-#recall-search .q12-active-systems { padding: 1rem .25rem; }
-#recall-search .q12-car-diagram { aspect-ratio: 1.32; min-height: 560px; padding: 0; }
-#recall-search .q12-car-art { position: absolute; width: 66%; left: 17%; top: 25%; }
-#recall-search .q12-car-art g[stroke-dasharray] { display: none; }
-#recall-search .q12-car-hotspot { width: 18.5%; max-width: none; min-height: 52px; padding: .5rem; font-size: .8rem; white-space: normal; justify-content: space-between; text-align: left; }
-#recall-search .q12-car-hotspot > span { overflow-wrap: anywhere; }
-#recall-search .q12-car-hotspot strong { flex: none; }
-#recall-search .q12-car-hotspot:disabled { opacity: .55; cursor: default; }
-@media (max-width:600px) {
- #recall-search .q12-car-diagram { min-width: 620px; min-height: 470px; }
- #recall-search .q12-active-systems { overflow-x: auto; }
- #recall-search .q12-car-hotspot { font-size: .75rem; min-height: 48px; }
-}
-
-/* Large car with compact system markers instead of perimeter labels. */
-#recall-search .q12-active-systems { padding: 0; overflow: visible; }
-#recall-search .q12-car-diagram { aspect-ratio: 900 / 460; min-height: 0; min-width: 0; width: 100%; }
-#recall-search .q12-car-art { position: static; width: 100%; }
-#recall-search .q12-system-dot { position: absolute; transform: translate(-50%,-50%); width: 24px; height: 24px; min-height: 0; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #87958e; box-shadow: 0 1px 5px #203b4055; z-index: 2; }
-#recall-search .q12-system-dot.has-records { background: #a67c0b; cursor: pointer; }
-#recall-search .q12-system-dot[aria-disabled="true"] { cursor: default; }
-#recall-search .q12-system-dot[aria-pressed="true"] { outline: 3px solid #354e47; outline-offset: 2px; }
-#recall-search .q12-system-dot:hover, #recall-search .q12-system-dot:focus-visible { z-index: 5; }
-#recall-search .q12-system-dot-label { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: .45rem .65rem; border-radius: 7px; background: #203b35; color: #fff; font-size: .8rem; font-weight: 400; white-space: nowrap; pointer-events: none; }
-#recall-search .q12-system-dot:hover .q12-system-dot-label, #recall-search .q12-system-dot:focus .q12-system-dot-label { display: block; }
-#recall-search .q12-system-dot-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .75rem; font-size: .85rem; }
-#recall-search .q12-dot-active-key { color: #795b0a; }
-#recall-search .q12-dot-empty-key { color: #64756b; }
-#recall-search .q12-system-dot-legend small { color: #52625e; }
-@media (max-width:600px) {
- #recall-search .q12-active-systems { overflow-x: auto; }
- #recall-search .q12-car-diagram { min-width: 650px; }
-}
 
 #recall-search .q12-brief-note { font-size: .8rem; color: #52625e; margin: 1.1rem 0; }
 #search-recalls.q12-search-pending { box-shadow: 0 0 0 3px #bca24a55; }
+
+/* The year ruler meets the wheels in the same coordinate system as the component map. */
+#recall-search .search-controls { grid-template-columns: minmax(0, 1fr) auto; max-width: 740px; }
+#recall-search .q12-explorer-card {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #cddbd1;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #fafbf8, #eaf1ec);
+}
+#recall-search .q12-explorer-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+#recall-search #model-result-title, #recall-search #q12-current-year {
+  margin: 0;
+  font: 400 clamp(1.6rem, 3.5vw, 2.6rem)/1.1 'DM Serif Display', Georgia, serif;
+  letter-spacing: -.035em;
+  color: #304c41;
+}
+#recall-search #model-result-title { overflow-wrap: anywhere; }
+#recall-search #search-status { margin: .4rem 0 0; }
+#recall-search #q12-year-readout { display: grid; justify-items: end; gap: .2rem; flex: none; color: #4e695b; font-size: .85rem; }
+#recall-search #q12-year-readout[hidden], #recall-search #q12-timeline[hidden] { display: none; }
+#recall-search #q12-current-year { color: #795b0a; font-variant-numeric: lining-nums tabular-nums; }
+#recall-search .q12-road-scene { position: relative; }
+#recall-search .q12-road-art { width: 100%; height: auto; overflow: hidden; }
+#recall-search #q12-road-years path { stroke: #80968a; fill: none; }
+#recall-search #q12-road-years text { fill: #526b5e; text-anchor: middle; font-size: 13px; font-variant-numeric: tabular-nums; }
+#recall-search #q12-road-years .q12-current-tick text { fill: #795b0a; font-weight: 700; }
+#q12-system-outlines { pointer-events: none; }
+#q12-system-outlines > g { display: none; }
+#q12-system-outlines > .is-visible { display: inline; }
+#q12-system-outlines path {
+  fill: #e9f3e9;
+  stroke: #254d43;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: right bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #q12-system-outlines .is-visible path { animation: q12-reveal-part .35s ease-out; }
+  @keyframes q12-reveal-part { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+}
+#recall-search .q12-system-marker { cursor: pointer; outline: none; }
+#recall-search .q12-marker-hit { fill: transparent; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; }
+#recall-search .q12-marker-disk {
+  fill: #ffdf00;
+  stroke: #172719;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+}
+#recall-search .q12-annual-bar { fill: #729c90; }
+#recall-search .q12-current-tick .q12-annual-bar { fill: #28594c; }
+#recall-search #q12-system-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: .4rem .65rem;
+  border-radius: 7px;
+  background: #203b35;
+  color: white;
+  font-size: .8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#recall-search #q12-system-tooltip[data-align="left"] { transform: translate(0, -100%); }
+#recall-search #q12-system-tooltip[data-align="right"] { transform: translate(-100%, -100%); }
+#recall-search .q12-drive-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .75rem; }
+#recall-search .q12-drive-controls button { padding: .55rem .9rem; font-size: .9rem; }
+#recall-search #q12-play { min-width: 5rem; background: #28594c; border-color: #28594c; color: #fff; }
+#recall-search #q12-all-years[aria-pressed="true"] { background: #e1ebe4; border-color: #809e8d; }
+#recall-search .q12-year-scrubber { display: flex; align-items: center; gap: .65rem; flex: 1 1 14rem; min-width: 0; }
+#recall-search .q12-year-scrubber span { color: #4b6658; font-size: .8rem; white-space: nowrap; }
+#recall-search #q12-year-slider { min-width: 0; width: 100%; margin: 0; cursor: pointer; }
+#recall-search .q12-area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.15rem;
+  margin-top: 1.15rem;
+  padding-top: .8rem;
+  border-top: 1px solid #d5dfd8;
+  color: #4c6559;
+  font-size: .8rem;
+}
+#recall-search .q12-dot-key, #recall-search .q12-bar-key { display: inline-flex; align-items: center; gap: .4rem; }
+#recall-search .q12-dot-key::before, #recall-search .q12-bar-key::before { content: ''; width: .75rem; height: .75rem; }
+#recall-search .q12-dot-key::before { border-radius: 50%; background: #ffdf00; box-shadow: 0 0 0 2px #172719; }
+#recall-search .q12-bar-key::before { width: .5rem; height: .85rem; border-radius: 0; background: #729c90; }
+@media (max-width: 600px) {
+  #recall-search .search-controls { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
+  #recall-search .q12-year-scrubber { order: -1; flex-basis: 100%; }
+  #recall-search #q12-road-years text { font-size: 20px; }
+  #recall-search #q12-system-tooltip { max-width: 90%; white-space: normal; }
+}

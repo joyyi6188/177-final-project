@@ -5,30 +5,70 @@
 <header id="top"><div class="hero-copy"><p class="eyebrow">NHTSA RECALL DATA <span> / </span> 1966–2026</p><h1>A clearer view of<br><em>vehicle safety.</em></h1><p>Find recalls by manufacturer and model, explore reported completion rates, and compare component trends and safety advisories.</p><a class="hero-link" href="#trends">Explore the data <span aria-hidden="true">↓</span></a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="215" cy="112" r="103" fill="#e9c958" opacity=".28"/><path d="M46 155h332" stroke="#9c8840" stroke-width="2" stroke-linecap="round"/><path d="M78 142l10-29c3-9 10-15 19-17l31-6 25-35c5-7 13-11 22-11h73c11 0 21 5 28 13l29 33 24 5c12 3 20 13 20 25v22c0 7-5 12-12 12h-11m-222 0H92c-8 0-14-5-14-12z" fill="#f8f8f4" stroke="#364348" stroke-width="4" stroke-linejoin="round"/><path d="M152 90l20-28c3-4 8-6 13-6h25v34h-58zm72-34h34c7 0 13 3 17 8l23 26h-74V56z" fill="#d6e0df" stroke="#364348" stroke-width="3" stroke-linejoin="round"/><path d="M211 56v34m-97 64h169" stroke="#364348" stroke-width="3"/><circle cx="134" cy="153" r="22" fill="#364348"/><circle cx="134" cy="153" r="10" fill="#c7d0ce"/><circle cx="304" cy="153" r="22" fill="#364348"/><circle cx="304" cy="153" r="10" fill="#c7d0ce"/><path d="M83 116h16m241-6h16" stroke="#d9ac2c" stroke-width="6" stroke-linecap="round"/></svg></div></header>
 <div class="visualization-grid">
 <section id="recall-search">
-<p class="eyebrow">FIND A CAMPAIGN</p><h2>Know what to ask before you buy</h2>
+<p class="eyebrow">FIND RECALLS</p><h2>Know what to ask before you buy</h2>
 
 <form id="recall-filters" class="search-controls">
-<div class="field manufacturer-field"><label for="manufacturer-search">Manufacturer</label>
-<select id="manufacturer" hidden aria-hidden="true" tabindex="-1" disabled><option value="">All manufacturers</option></select>
-<div class="manufacturer-picker"><input id="manufacturer-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="manufacturer-options" autocomplete="off" placeholder="All manufacturers" disabled><button id="manufacturer-toggle" type="button" aria-label="Browse manufacturers" aria-expanded="false" aria-controls="manufacturer-options" disabled><span aria-hidden="true">⌄</span></button>
-<div id="manufacturer-options" role="listbox" aria-label="Manufacturers" hidden></div></div>
-<span id="manufacturer-count" class="manufacturer-count" role="status"></span></div>
-<div class="field q12-keyword-field"><label for="model-query">Model <span class="q12-optional">(optional)</span></label>
+<div class="field q12-keyword-field"><label for="model-query">Model</label>
 <div class="q12-model-picker"><input id="model-query" type="search" placeholder="Choose or type a model" aria-describedby="keyword-example-note" aria-controls="model-options" aria-expanded="false" disabled><button id="model-toggle" type="button" aria-label="Browse model options" aria-controls="model-options" aria-expanded="false" disabled><span aria-hidden="true">⌄</span></button>
-<div id="model-options" hidden><div id="keyword-examples"></div><small id="keyword-example-note">Only some popular models are listed. All models applies no model filter.</small></div></div></div>
+<div id="model-options" hidden><div id="keyword-examples"></div><small id="keyword-example-note">Verified examples. Type any other model.</small></div></div></div>
 <input id="recall-type" type="hidden" value="Vehicle">
 <button id="search-recalls" type="submit" disabled>Search</button>
 </form>
 <p class="q12-brief-note">Text matches, not a safety rating · <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">Verify VIN</a></p>
-<div id="search-guidance" class="search-guidance" role="status" hidden></div>
-<p id="search-status" role="status">Loading recall records…</p>
-<div id="search-chart" class="chart-panel"></div>
-<div class="results-heading"><h3>Explore the vehicle’s systems</h3><button id="clear-search-year" type="button" hidden>All years</button></div>
-<p class="q12-short-hint">Select a dot to view recall progress.</p>
-<div id="component-chart" class="q12-component-chart"></div>
+<div class="q12-explorer-card">
+  <div class="q12-explorer-header">
+    <div><h3 id="model-result-title">Vehicle recall timeline</h3><p id="search-status" role="status">Loading recall records…</p></div>
+    <div id="q12-year-readout" hidden><span>Report year</span><strong id="q12-current-year"></strong><span id="q12-year-count"></span></div>
+  </div>
+  <div id="q12-timeline" hidden>
+    <div class="q12-road-scene">
+      <svg class="q12-road-art" viewBox="95 92 710 390" role="group" aria-label="Vehicle systems and report-year timeline">
+        <defs>
+          <linearGradient id="q12-car-body" x2="0" y2="1"><stop stop-color="#f7faf6"/><stop offset="1" stop-color="#bdcfc6"/></linearGradient>
+          <g id="q12-wheel-art">
+            <circle r="45" fill="#304a43" stroke="#e3ebe6" stroke-width="3"/>
+            <circle r="35" fill="none" stroke="#516d62" stroke-width="2"/>
+            <circle r="25" fill="#c0d0c6" stroke="#253e36" stroke-width="3"/>
+            <path d="M0-20V-6m19-1L6-2m6 18L4 5m-16 11 8-11m-15-12 13 5" fill="none" stroke="#526f62" stroke-width="5" stroke-linecap="round"/>
+            <circle r="5" fill="#304a43"/><circle cx="7" cy="-36" r="2.5" fill="#d0ddd4"/>
+          </g>
+        </defs>
+        <g aria-hidden="true">
+          <ellipse cx="450" cy="353" rx="302" ry="7" fill="#cbd8cf"/>
+          <g transform="translate(900 0) scale(-1 1)">
+            <path d="M163 304v-48q0-21 27-29l105-27 61-66q14-15 40-15h132q23 0 43 17l85 68 68 17q27 7 30 36v47l-25 17H186z" fill="url(#q12-car-body)" stroke="#3a5750" stroke-width="4"/>
+            <path d="m322 200 48-53q9-9 25-9h48v62zm138-62h65q15 0 27 11l61 51H460z" fill="#8aaca6" stroke="#3a5750" stroke-width="3"/>
+            <path d="M449 206v108m-117-106-16 102m310-102 17 100M190 283h540" fill="none" stroke="#91a89e" stroke-width="2"/>
+            <g fill="#3a5750"><rect x="399" y="216" width="27" height="7" rx="3"/><rect x="581" y="216" width="27" height="7" rx="3"/></g>
+            <rect x="170" y="247" width="29" height="15" rx="5" fill="#e4bd41"/><rect x="721" y="247" width="24" height="15" rx="4" fill="#b4634d"/>
+          </g>
+          <g transform="translate(270 312)"><use class="q12-wheel" href="#q12-wheel-art"/></g>
+          <g transform="translate(619 312)"><use class="q12-wheel" href="#q12-wheel-art"/></g>
+          <path d="M95 359H805" stroke="#728c7e" stroke-width="2"/>
+          <path d="M95 394H805" stroke="#b4c8bc"/><g id="q12-road-years"></g>
+          <path id="q12-road-pointer" d="m444 351 6 8 6-8z" fill="#795b0a"/>
+        </g>
+        <g id="q12-system-outlines" aria-hidden="true"></g>
+        <g id="q12-system-markers" role="group" aria-label="Component recalls"></g>
+      </svg>
+      <span id="q12-system-tooltip" aria-hidden="true" hidden></span>
+    </div>
+    <div class="q12-drive-controls">
+      <button id="q12-play" type="button">Play</button>
+      <div class="q12-year-scrubber">
+        <span id="q12-first-year"></span>
+        <input id="q12-year-slider" type="range" step="1" aria-label="Report year">
+        <span id="q12-last-year"></span>
+      </div>
+      <button id="q12-next-match" type="button" title="Next year with matching recalls">Next match</button>
+      <button id="q12-all-years" type="button">All years</button>
+    </div>
+    <div class="q12-area-legend"><span class="q12-dot-key">Recalls by part</span><span class="q12-bar-key">Recalls by year</span><span>Select a dot for details.</span></div>
+  </div>
+</div>
 </section>
 <section id="trends"><p class="eyebrow">THE LONG VIEW</p><h2>Recall reports over time</h2><p>The lines and bubbles follow the six most frequently recalled component groups overall.</p><div class="controls"><button id="play-years" type="button">Play timeline</button><label for="start-year">Year: <output id="year-value">1966</output></label><input id="start-year" type="range" min="1966" max="2026" value="1966" step="1"></div><div class="trend-overlay"><div id="trend-lines"></div><div id="trend" aria-live="polite"></div></div></section>
 <section id="advisories"><p class="eyebrow">SAFETY ADVISORIES</p><h2>Understanding the warnings</h2><div class="advisory-definitions"><div class="warning-definition"><span class="warning-icon warning-stop" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 32v-8l5-3 5-9h21l6 9 5 3v8H8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 21h27M17 32v4m25-4v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="29" r="2" fill="currentColor"/><circle cx="40" cy="29" r="2" fill="currentColor"/><circle cx="48" cy="13" r="10" fill="#a7372d"/><path d="m44 9 8 8m0-8-8 8" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></span><p><strong>Do Not Drive</strong><br>Do not drive until the recall is repaired. Contact the manufacturer or dealer about transport or mobile repair.</p></div><div class="warning-definition"><span class="warning-icon warning-park" aria-hidden="true"><svg viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 38V8h21v30M10 14h4m5 0h3m-12 7h4m5 0h3m-12 7h4m5 0h3M3 38h25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 33v-7l4-2 4-7h12l5 7 4 2v7H47Zm6-9h17m-16 9v3m16-3v3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 34h11" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/></svg></span><p><strong>Park Outside</strong><br>Park outdoors and away from buildings until repaired. Follow the recall’s specific instructions.</p></div></div><div class="controls"><label for="warning-type">Advisory</label><select id="warning-type"><option value="do_not_drive">Do Not Drive</option><option value="park_outside">Park Outside</option></select></div><div id="advisory-explorer" aria-live="polite">Loading advisory data…</div><p class="note">Check a specific vehicle by VIN on <a href="https://www.nhtsa.gov/recalls">NHTSA’s recall lookup</a>. A recall may have both advisories. 2026 data is partial.</p></section>
 </div>
-<dialog id="recall-detail" aria-labelledby="detail-title"><div class="detail-top"><p class="eyebrow">CAMPAIGN DETAILS</p><button id="close-detail" type="button" aria-label="Close recall details">Close</button></div><div id="detail-content"></div></dialog>
+<dialog id="recall-detail" aria-labelledby="detail-title"><div class="detail-top"><p class="eyebrow">RECALL DETAILS</p><button id="close-detail" type="button" aria-label="Close recall details">Close</button></div><div id="detail-content"></div></dialog>
 </main></body></html>
