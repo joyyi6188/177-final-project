@@ -394,6 +394,9 @@ async function showRecallSearchAndCompletion() {
       visibleGroups = overview ? result.byComponent : result.byYear.get(year) ?? emptyGroups;
       const peak = overview ? result.overviewPeak : result.annualPeak;
       const count = d3.sum(visibleGroups.values(), rows => rows.length);
+      const firstMatch = year === result.years[0];
+      $('#q12-year-label').textContent = firstMatch ? 'First recall in this dataset' : 'Report year';
+      $('#q12-year-readout').classList.toggle('is-first-recall', firstMatch);
       $('#q12-current-year').textContent = year ?? 'All years';
       const period = year === lastYear ? `through ${dateLabel({ month: 'short', day: 'numeric' })}` : 'this year';
       $('#q12-year-count').textContent = overview ? '' : `${recallLabel(count)} ${period}`;
@@ -436,7 +439,8 @@ async function showRecallSearchAndCompletion() {
     }
     function startPlayback() {
       if (!result || firstYear === lastYear || document.hidden) return;
-      if (currentYear === null || position >= lastYear) moveTo(firstYear);
+      if (currentYear === null || position >= lastYear || position < result.years[0]) moveTo(result.years[0]);
+      if (position === lastYear) { pause(); return; }
       let previous = performance.now();
       play.textContent = 'Pause';
       function tick(now) {
@@ -498,10 +502,9 @@ async function showRecallSearchAndCompletion() {
         byYear, byComponent, years: [...byYear.keys()].sort((a, b) => a - b),
         annualPeak: d3.max(byYear.values(), largestGroup), overviewPeak: largestGroup(byComponent)
       };
-      $('#search-status').textContent = `${recallLabel(matched.length)} in total`;
+      $('#search-status').textContent = `${recallLabel(matched.length)} in total · First reported in ${result.years[0]}`;
       drawAnnualTotals(byYear);
-      seek(firstYear);
-      if (!reducedMotion.matches) startPlayback();
+      seek(result.years[0]);
     });
     $('#search-status').textContent = 'Choose a model, or search all vehicles.';
   } catch (error) {

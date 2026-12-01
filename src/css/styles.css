@@ -397,6 +397,10 @@ dialog::backdrop { background: #202a3099; }
 #recall-search #model-result-title { overflow-wrap: anywhere; }
 #recall-search #search-status { margin: .4rem 0 0; }
 #recall-search #q12-year-readout { display: grid; justify-items: end; gap: .2rem; flex: none; color: #4e695b; font-size: .85rem; }
+#recall-search #q12-year-readout { flex: 0 1 auto; text-align: right; padding: .55rem .8rem; }
+#recall-search #q12-year-readout.is-first-recall { background: #fff3bc; border-radius: .65rem; color: #4c3900; }
+#recall-search .is-first-recall #q12-year-label { font-size: 1rem; font-weight: 700; }
+#recall-search .is-first-recall #q12-current-year { font-size: clamp(2.2rem, 5vw, 3.25rem); }
 #recall-search #q12-year-readout[hidden], #recall-search #q12-timeline[hidden] { display: none; }
 #recall-search #q12-current-year { color: #795b0a; font-variant-numeric: lining-nums tabular-nums; }
 #recall-search .q12-road-scene { position: relative; }
