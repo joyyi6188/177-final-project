@@ -273,7 +273,6 @@ async function showRecallSearchAndCompletion() {
     let currentYear = null;
     let position = firstYear;
     let animation = null;
-    let tooltipPart = null;
 
     slider.min = firstYear;
     slider.max = lastYear;
@@ -315,7 +314,7 @@ async function showRecallSearchAndCompletion() {
       yearTooltip.hidden = false;
       const width = yearTooltip.offsetWidth;
       yearTooltip.style.left = `${Math.max(width / 2, Math.min(sceneRect.width - width / 2, barRect.left + barRect.width / 2 - sceneRect.left))}px`;
-      yearTooltip.style.top = `${barRect.top - sceneRect.top}px`;
+      yearTooltip.style.top = `${barRect.top - sceneRect.top - 8}px`;
     }
     overviewBars.attr('tabindex', 0).attr('role', 'img').attr('aria-describedby', 'q12-year-tooltip')
       .on('pointerenter', showYearTooltip).on('pointerleave', () => { yearTooltip.hidden = true; })
@@ -362,7 +361,7 @@ async function showRecallSearchAndCompletion() {
     ].map(([name, x, y, outline]) => ({ name, x, y, outline }));
     const partPositions = {
       'Visibility & Lighting': [748, 211], 'Engine': [656, 250],
-      'Steering': [586, 190], 'Seats & Restraints': [390, 211],
+      'Steering': [540, 207], 'Seats & Restraints': [390, 211],
       'Airbags': [495, 215], 'Brakes': [615, 318],
       'Tires & Wheels': [278, 339], 'Suspension': [570, 320],
       'Fuel System': [223, 270], 'Electrical': [701, 285],
@@ -375,7 +374,7 @@ async function showRecallSearchAndCompletion() {
     parts.forEach(part => { [part.x, part.y] = partPositions[part.name]; });
     const outlines = d3.select('#q12-system-outlines').selectAll('g').data(parts).join('g')
       .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`)
-      .style('color', (_, index) => d3.schemeTableau10[index % 10]);
+      .style('color', (part, index) => ({ 'Brakes': '#963b24', 'Tires & Wheels': '#49357c' }[part.name] ?? d3.schemeTableau10[index % 10]));
     outlines.append('path').attr('d', part => part.outline);
     outlines.filter(part => part.name === 'Seats & Restraints')
       .append('path').attr('class', 'q12-seat-belt')
@@ -389,22 +388,9 @@ async function showRecallSearchAndCompletion() {
       .attr('class', 'q12-system-marker').attr('role', 'button').attr('tabindex', 0)
       .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`);
     markers.append('path').attr('class', 'q12-marker-hit').attr('d', part => part.outline);
-    const tooltip = $('#q12-system-tooltip');
 
     function countFor(part) {
       return visibleGroups.get(part.name)?.length ?? 0;
-    }
-    function showTooltip(part) {
-      tooltipPart = part;
-      tooltip.textContent = `${part.name}: ${fmt(countFor(part))}`;
-      tooltip.style.left = `${100 * (part.x - box.x) / box.width}%`;
-      tooltip.style.top = `${100 * (part.y - box.y - 17) / box.height}%`;
-      tooltip.dataset.align = part.x < center - 150 ? 'left' : part.x > center + 150 ? 'right' : 'center';
-      tooltip.hidden = false;
-    }
-    function hideTooltip() {
-      tooltipPart = null;
-      tooltip.hidden = true;
     }
     function openComponent(name) {
       pause();
@@ -449,10 +435,7 @@ async function showRecallSearchAndCompletion() {
       element('p', 'Reported remedy completion · not this vehicle’s repair status.', content, 'q12-final-note');
       if (!dialog.open) dialog.showModal();
     }
-    markers.on('pointerenter', (_, part) => showTooltip(part))
-      .on('pointerleave', hideTooltip)
-      .on('focus', (_, part) => { pause(); showTooltip(part); })
-      .on('blur', hideTooltip)
+    markers.on('focus', () => { pause(); })
       .on('pointerdown', (_, part) => { if (countFor(part)) pause(); })
       .on('click', (_, part) => { if (countFor(part)) openComponent(part.name); })
       .on('keydown', (event, part) => {
@@ -485,8 +468,6 @@ async function showRecallSearchAndCompletion() {
         .attr('aria-disabled', part => String(!countFor(part)))
         .attr('aria-haspopup', part => countFor(part) ? 'dialog' : null)
         .attr('aria-label', part => `${part.name}, ${year ?? 'all years'}, ${recallLabel(countFor(part))}`);
-      if (tooltipPart && countFor(tooltipPart)) showTooltip(tooltipPart);
-      else hideTooltip();
     }
     function moveTo(value) {
       const year = value;
@@ -554,7 +535,6 @@ async function showRecallSearchAndCompletion() {
     $('#recall-filters').addEventListener('submit', event => {
       event.preventDefault();
       pause();
-      hideTooltip();
       yearTooltip.hidden = true;
       const model = query.value.trim();
       const selectedYear = manufactureYear.value ? Number(manufactureYear.value) : null;
@@ -598,10 +578,10 @@ async function showRecallSearchAndCompletion() {
       overviewBars.attr('display', year => result.years.includes(year) ? null : 'none')
         .attr('width', barWidth).attr('x', year => result.years.includes(year) ? graphX(year) - barWidth / 2 : 0);
       overviewRoad.selectAll('.q12-report-year-label').data(result.years).join('text')
-        .attr('class', 'q12-report-year-label').attr('x', year => graphX(year)).attr('y', 385)
-        .attr('text-anchor', 'end').attr('transform', year => `rotate(-55 ${graphX(year)} 385)`)
+        .attr('class', 'q12-report-year-label').attr('x', year => graphX(year)).attr('y', 378)
+        .attr('text-anchor', 'start').attr('transform', year => `rotate(-55 ${graphX(year)} 378)`)
         .text(String);
-      $('#search-status').textContent = `${recallLabel(matched.length)} in total · ${model ? `Earliest year mentioned: ${earliestYear ?? 'unknown'} · ` : ''}First reported in ${result.years[0]}`;
+      $('#search-status').textContent = `${recallLabel(matched.length)} in total · First reported in ${result.years[0]}`;
       drawAnnualTotals(byYear);
       showCounts(null);
     });

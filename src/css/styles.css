@@ -454,7 +454,7 @@ dialog::backdrop { background: #202a3099; }
 }
 #recall-search .q12-annual-bar { fill: #729c90; }
 #recall-search .q12-annual-bar:focus-visible, #recall-search .q12-annual-bar:hover { fill: #305d50; outline: none; }
-#recall-search #q12-year-tooltip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 8px)); max-width: min(280px, 90%); padding: .65rem .8rem; border-radius: 7px; background: #203b35; color: white; font-size: .8rem; line-height: 1.5; pointer-events: none; }
+#recall-search #q12-year-tooltip { position: absolute; z-index: 10; transform: translate(-50%, -100%); max-width: min(280px, 90%); padding: .65rem .8rem; border: 1px solid rgba(74, 111, 96, .3); border-radius: 8px; background: rgba(248, 252, 249, .88); color: #203b35; box-shadow: 0 6px 18px rgba(32, 59, 53, .14); backdrop-filter: blur(6px); font-size: .8rem; line-height: 1.5; pointer-events: none; }
 #recall-search #q12-year-tooltip[hidden] { display: none; }
 #recall-search .q12-current-tick .q12-annual-bar { fill: #28594c; }
 #recall-search #q12-system-tooltip {
