@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recall Explorer</title><link rel="stylesheet" href="src/css/styles.css"><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script><script src="src/js/recall-explorer.js" defer></script><script src="src/js/main.js" defer></script></head>
 <body><main>
 <nav class="masthead" aria-label="Page navigation"><a class="brand" href="#top"><span class="brand-mark">R</span> Recall Explorer</a><div class="nav-links"><a href="#recall-search">Find recalls</a><a href="#trends">Trends</a><a href="#advisories">Advisories</a></div></nav>
-<header id="top"><div class="hero-copy"><p class="eyebrow">NHTSA RECALL DATA <span> / </span> 1966–2026</p><h1>A clearer view of<br><em>vehicle safety.</em></h1><p>Find recalls by manufacturer and model, explore reported completion rates, and compare component trends and safety advisories.</p><a class="hero-link" href="#trends">Explore the data <span aria-hidden="true">↓</span></a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="215" cy="112" r="103" fill="#e9c958" opacity=".28"/><path d="M46 155h332" stroke="#9c8840" stroke-width="2" stroke-linecap="round"/><path d="M78 142l10-29c3-9 10-15 19-17l31-6 25-35c5-7 13-11 22-11h73c11 0 21 5 28 13l29 33 24 5c12 3 20 13 20 25v22c0 7-5 12-12 12h-11m-222 0H92c-8 0-14-5-14-12z" fill="#f8f8f4" stroke="#364348" stroke-width="4" stroke-linejoin="round"/><path d="M152 90l20-28c3-4 8-6 13-6h25v34h-58zm72-34h34c7 0 13 3 17 8l23 26h-74V56z" fill="#d6e0df" stroke="#364348" stroke-width="3" stroke-linejoin="round"/><path d="M211 56v34m-97 64h169" stroke="#364348" stroke-width="3"/><circle cx="134" cy="153" r="22" fill="#364348"/><circle cx="134" cy="153" r="10" fill="#c7d0ce"/><circle cx="304" cy="153" r="22" fill="#364348"/><circle cx="304" cy="153" r="10" fill="#c7d0ce"/><path d="M83 116h16m241-6h16" stroke="#d9ac2c" stroke-width="6" stroke-linecap="round"/></svg></div></header>
+<header id="top"><div class="hero-copy"><p class="eyebrow">NHTSA · 1966–2026</p><h1>Vehicle recalls</h1></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="215" cy="112" r="103" fill="#e9c958" opacity=".28"/><path d="M46 155h332" stroke="#9c8840" stroke-width="2" stroke-linecap="round"/><path d="M78 142l10-29c3-9 10-15 19-17l31-6 25-35c5-7 13-11 22-11h73c11 0 21 5 28 13l29 33 24 5c12 3 20 13 20 25v22c0 7-5 12-12 12h-11m-222 0H92c-8 0-14-5-14-12z" fill="#f8f8f4" stroke="#364348" stroke-width="4" stroke-linejoin="round"/><path d="M152 90l20-28c3-4 8-6 13-6h25v34h-58zm72-34h34c7 0 13 3 17 8l23 26h-74V56z" fill="#d6e0df" stroke="#364348" stroke-width="3" stroke-linejoin="round"/><path d="M211 56v34m-97 64h169" stroke="#364348" stroke-width="3"/><circle cx="134" cy="153" r="22" fill="#364348"/><circle cx="134" cy="153" r="10" fill="#c7d0ce"/><circle cx="304" cy="153" r="22" fill="#364348"/><circle cx="304" cy="153" r="10" fill="#c7d0ce"/><path d="M83 116h16m241-6h16" stroke="#d9ac2c" stroke-width="6" stroke-linecap="round"/></svg></div></header>
 <div class="visualization-grid">
 <section id="recall-search">
-<p class="eyebrow">FIND RECALLS</p><h2>Know what to ask before you buy</h2>
+<h2>Search by model</h2>
 
 <form id="recall-filters" class="search-controls">
 <div class="field q12-keyword-field"><label for="model-query">Model</label>
@@ -25,6 +25,7 @@
       <svg class="q12-road-art" viewBox="95 92 710 390" role="group" aria-label="Vehicle systems and report-year timeline">
         <defs>
           <linearGradient id="q12-car-body" x2="0" y2="1"><stop stop-color="#f7faf6"/><stop offset="1" stop-color="#bdcfc6"/></linearGradient>
+          <linearGradient id="q12-headlight-beam"><stop stop-color="#e99a00"/><stop offset=".55" stop-color="#ffbd0a"/><stop offset="1" stop-color="#ffd335" stop-opacity=".78"/></linearGradient>
           <g id="q12-wheel-art">
             <circle r="45" fill="#304a43" stroke="#e3ebe6" stroke-width="3"/>
             <circle r="35" fill="none" stroke="#516d62" stroke-width="2"/>
@@ -35,6 +36,8 @@
         </defs>
         <g aria-hidden="true">
           <ellipse cx="450" cy="353" rx="302" ry="7" fill="#cbd8cf"/>
+          <path d="M727 247 802 225v62l-75-25z" fill="url(#q12-headlight-beam)"/>
+          <path d="m733 246 65-20m-65 36 65 23" fill="none" stroke="#b77809" stroke-width="2" stroke-linecap="round"/>
           <g transform="translate(900 0) scale(-1 1)">
             <path d="M163 304v-48q0-21 27-29l105-27 61-66q14-15 40-15h132q23 0 43 17l85 68 68 17q27 7 30 36v47l-25 17H186z" fill="url(#q12-car-body)" stroke="#3a5750" stroke-width="4"/>
             <path d="m322 200 48-53q9-9 25-9h48v62zm138-62h65q15 0 27 11l61 51H460z" fill="#8aaca6" stroke="#3a5750" stroke-width="3"/>

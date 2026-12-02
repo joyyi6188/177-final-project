@@ -382,7 +382,7 @@ dialog::backdrop { background: #202a3099; }
 #recall-search .search-controls { grid-template-columns: minmax(0, 1fr) auto; max-width: 740px; }
 #recall-search .q12-explorer-card {
   margin-top: 1.5rem;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: clamp(.65rem, 1.5vw, 1.25rem);
   border: 1px solid #cddbd1;
   border-radius: 22px;
   background: linear-gradient(165deg, #fafbf8, #eaf1ec);
@@ -403,8 +403,18 @@ dialog::backdrop { background: #202a3099; }
 #recall-search .is-first-recall #q12-current-year { font-size: clamp(2.2rem, 5vw, 3.25rem); }
 #recall-search #q12-year-readout[hidden], #recall-search #q12-timeline[hidden] { display: none; }
 #recall-search #q12-current-year { color: #795b0a; font-variant-numeric: lining-nums tabular-nums; }
-#recall-search .q12-road-scene { position: relative; }
-#recall-search .q12-road-art { width: 100%; height: auto; overflow: hidden; }
+#recall-search .q12-road-scene {
+  position: relative;
+  width: min(100%, 98svh);
+  margin-inline: auto;
+}
+#recall-search #q12-start-hint { margin: .25rem 0; }
+@media (max-height: 550px) {
+  #recall-search .q12-road-scene { width: min(100%, 68svh); }
+  #recall-search .q12-explorer-header { align-items: center; }
+  #recall-search #q12-year-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+}
+#recall-search .q12-road-art { display: block; width: 100%; height: auto; overflow: hidden; }
 #recall-search #q12-road-years path { stroke: #80968a; fill: none; }
 #recall-search #q12-road-years text { fill: #526b5e; text-anchor: middle; font-size: 13px; font-variant-numeric: tabular-nums; }
 #recall-search #q12-road-years .q12-current-tick text { fill: #795b0a; font-weight: 700; }
@@ -420,6 +430,8 @@ dialog::backdrop { background: #202a3099; }
   transform-box: fill-box;
   transform-origin: right bottom;
 }
+#q12-system-outlines .q12-seat-belt { fill: #28594c; stroke-width: 1.5; }
+#q12-system-outlines .q12-occupant { fill: #42665c; }
 @media (prefers-reduced-motion: no-preference) {
   #q12-system-outlines .is-visible path { animation: q12-reveal-part .35s ease-out; }
   @keyframes q12-reveal-part { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
@@ -460,8 +472,8 @@ dialog::backdrop { background: #202a3099; }
   flex-wrap: wrap;
   align-items: center;
   gap: .4rem 1.15rem;
-  margin-top: 1.15rem;
-  padding-top: .8rem;
+  margin-top: .5rem;
+  padding-top: .4rem;
   border-top: 1px solid #d5dfd8;
   color: #4c6559;
   font-size: .8rem;

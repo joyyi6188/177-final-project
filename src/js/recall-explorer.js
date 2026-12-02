@@ -286,24 +286,26 @@ async function showRecallSearchAndCompletion() {
     }
 
     // Each outline is drawn relative to its recall dot on the right-facing cutaway.
+    // One front-facing seat represents the Seats & Restraints category.
+    const seatProfile = 'M-9-68q0-5 5-5h10q5 0 5 5v8H-9z M-18-29l2-23q1-6 7-6H12q6 0 7 6l2 23v8h-39z M-20-22q20-5 42 0l2 7q1 4-4 4h-38q-5 0-4-4z';
     const parts = [
-      ['Visibility & Lighting', 720, 248, 'M-18-5q-10-8 0-17h8v17z M-5-20l8-3m-8 10h9m-9 5 8 3'],
-      ['Engine', 639, 248, 'M-22-26h12l4-5h10v5h8v16H4l-4 5h-13l-4-6h-5z M-9-34h13'],
-      ['Steering', 540, 185, 'M-9-4a11 11 0 1 1 0-22 11 11 0 0 1 0 22z M-19-18l10 4 10-4m-10 4v10'],
-      ['Seats & Restraints', 387, 240, 'M-21-61q-2-6 4-7h6q5 0 5 6v6h-13z M-20-52q-2-6 5-7l6 1 9 29 16 1q7 1 6 8l-2 5h-30z M-15-51l20 28m-15 11v5h26'],
-      ['Airbags', 536, 219, 'M-2-12l-9-9c-9 5-26 3-32-6-5-8-3-18 5-23 10-6 24-3 30 6 4 6 4 12 2 17l8 8z M-8-12l12-13m-6 7 14 7h12'],
+      ['Visibility & Lighting', 718, 246, 'M-22-30q-20 10 0 21h9q7-10 0-21z M-20-26q4 6 0 13 M-5-29l21-7m-20 16h23m-24 8 21 7'],
+      ['Engine', 639, 248, 'M-28-32h9l5-6H6v5h9v9h6v14h-9l-5 5h-24l-7-9h-4z M-11-43H3m-7 0v5m-28 11v13 M-16-26h19m-15 5H3'],
+      ['Steering', 548, 189, 'M-11-13a18 18 0 1 1 0-36 18 18 0 1 1 0 36z M-11-17a14 14 0 1 0 0-28 14 14 0 1 0 0 28z M-25-34l10 2h8l10-2-1 5-9 2-2 10h-4l-2-10-9-2z'],
+      ['Seats & Restraints', 387, 240, seatProfile],
+      ['Airbags', 535, 209, 'M-4-8l-9-4c-12 6-24 2-29-7-6-12-1-25 9-29 10-5 22-1 27 8 4 7 4 15 1 21l6 5z'],
       ['Brakes', 599, 298, 'M-8-5a12 12 0 1 1 11-20l-6 5a5 5 0 1 0-5 9z M0-24l6-2 4 8-6 4z'],
       ['Tires & Wheels', 247, 330, 'M-9-6a12 12 0 1 1 0-24 12 12 0 0 1 0 24z M-9-12a6 6 0 1 1 0-12 6 6 0 0 1 0 12z'],
-      ['Suspension', 576, 281, 'M-12-34v4l10 3-17 4 17 4-17 4 15 4-8 3v4'],
-      ['Fuel System', 315, 271, 'M-24-23h24l5 4v13h-29z M-2-23v-7h8'],
-      ['Electrical', 567, 230, 'M-20-24H4v16h-24z M-17-24v-4h5v4m7 0v-4h5v4 M-17-16h6m5 0h7m-3-3v6'],
-      ['Equipment', 225, 239, 'M-21-23H4v18h-25z M-14-23v-5h10v5m-17 8H4'],
+      ['Suspension', 576, 281, 'M-13-40v7l10 3-20 5 20 5-20 5 20 5-10 3v6 M-19-40h12m-12 39h12'],
+      ['Fuel System', 315, 271, 'M-28-26h25l8 6v13q0 3-4 3h-25q-4 0-4-4z M-4-26v-6l10-5 2 5-8 4v5 M-12-22q-7 9-6 12 2 5 7 3 6-2-1-15z'],
+      ['Electrical', 683, 267, 'M-30-34h36v22h-36z M-25-34v-5h7v5m11 0v-5h7v5 M-24-24h7m-3-4v8m15-4h7 M6-26h5q6 0 6 6v7h8'],
+      ['Equipment', 254, 228, 'M-26-44h29q4 0 4 4v25q0 4-4 4h-29q-4 0-4-4v-25q0-4 4-4z M-22-19l11-12q-2-8 7-10l-3 7 4 3 6-4q0 9-10 9l-10 12z'],
       ['Power Train', 468, 290, 'M-24-19h6v9h-6z M-18-16H0m0-5h6v10H0z'],
       ['Vehicle Speed Control', 513, 250, 'M-8-32l6 6-8 19-9-4z M-15-15l6 2m-4-7 6 2'],
       ['Hybrid Propulsion System', 378, 276, 'M-24-23H1v17h-25z M1-18h4v7H1 M-9-22l-7 9h7l-4 6'],
       ['Communication', 378, 161, 'M-12-6v-13m-6 4q-5-5 0-10m12 0q5 5 0 10m-16 4q-9-9 0-18m20 0q9 9 0 18'],
-      ['Driver Assistance & Stability', 441, 221, 'M-19-10l-3-7 9-4 3 8z M-7-23q8 3 7 11m-4-17q15 5 12 19'],
-      ['Structure', 324, 198, 'M-25-8l10-20H1L8-8z M-13-25v15m12-15 5 15'],
+      ['Driver Assistance & Stability', 665, 202, 'M-30-12l6-31m33 31L3-43 M-19-23l2-10 4-6h8l4 6 2 10z M-16-32h13 M-14-18q-7 4-1 7t-1 7m11-14q-7 4-1 7t-1 7'],
+      ['Structure', 358, 302, 'M-41-21 22-21 35-13-28-13z M-41-13 22-13 35-5-28-5z M-23-19l12 11m6-11L7-8m5-11L24-8'],
       ['Latches/Locks/Linkages', 349, 246, 'M-19-17H0v13h-19z M-16-17v-6a6 6 0 0 1 12 0v6'],
       ['Trailer Hitches', 153, 285, 'M5-9h-17q-7 0-7-6v-4m0 0a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'],
       ['Other / Unknown', 216, 281, 'M-16-24q0-7 7-7t7 6q0 4-5 7l-2 3m0 4v1']
@@ -311,6 +313,14 @@ async function showRecallSearchAndCompletion() {
     const outlines = d3.select('#q12-system-outlines').selectAll('g').data(parts).join('g')
       .attr('transform', part => `translate(${part.x} ${part.y})`);
     outlines.append('path').attr('d', part => part.outline);
+    outlines.filter(part => part.name === 'Seats & Restraints')
+      .append('path').attr('class', 'q12-seat-belt')
+      .attr('d', 'M-13-55l3-2 27 31-4 3z M12-24l6-5 4 5-6 5z');
+    // A seated occupant and angled steering wheel give the inflated bag context.
+    const airbag = outlines.filter(part => part.name === 'Airbags');
+    airbag.append('path').attr('class', 'q12-occupant')
+      .attr('d', 'M-56-37a8 8 0 1 0 0-16 8 8 0 1 0 0 16z M-57-33q6-2 9 5l6 14h12v7h-18q-4-1-6-6l-6-12q-3-5 3-8z');
+    airbag.append('path').attr('d', 'M-7-4l13-19m-6 10 13 6');
     const markers = d3.select('#q12-system-markers').selectAll('g').data(parts).join('g')
       .attr('class', 'q12-system-marker').attr('role', 'button').attr('tabindex', 0)
       .attr('transform', part => `translate(${part.x} ${part.y})`);
@@ -505,6 +515,7 @@ async function showRecallSearchAndCompletion() {
       $('#search-status').textContent = `${recallLabel(matched.length)} in total · First reported in ${result.years[0]}`;
       drawAnnualTotals(byYear);
       seek(result.years[0]);
+      $('.q12-explorer-card').scrollIntoView({ block: 'nearest' });
     });
     $('#search-status').textContent = 'Choose a model, or search all vehicles.';
   } catch (error) {
