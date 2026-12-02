@@ -313,6 +313,9 @@ dialog::backdrop { background: #202a3099; }
 /* Minimal final system popup: each campaign is a static dot-chart row. */
 #recall-detail .q12-simple-completion { margin: 1rem 0; }
 #recall-detail .q12-simple-axis { display: flex; justify-content: space-between; margin-right: 6.5rem; color: #52625e; font-size: .8rem; padding: .5rem 0; }
+#recall-detail .q12-detail-advisories { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; font-size: .78rem; }
+#recall-detail .q12-detail-advisories span { padding: .2rem .5rem; border-radius: .4rem; background: #edf1ef; color: #40534b; }
+#recall-detail .q12-detail-advisories .is-active { background: #fff0d7; color: #804200; font-weight: 700; }
 #recall-detail .q12-simple-rows { max-height: 52vh; overflow-y: auto; scrollbar-gutter: stable; }
 #recall-detail .q12-simple-row { padding: .9rem .35rem .9rem 0; border-bottom: 1px solid #d2ddda; }
 #recall-detail .q12-simple-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: .9rem; line-height: 1.4; }
@@ -415,6 +418,8 @@ dialog::backdrop { background: #202a3099; }
   #recall-search #q12-year-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
 }
 #recall-search .q12-road-art { display: block; width: 100%; height: auto; overflow: hidden; }
+#recall-search .q12-wheel { transform-box: fill-box; transform-origin: center; animation: q12-wheel-spin 2s linear infinite; }
+@keyframes q12-wheel-spin { to { transform: rotate(360deg); } }
 #recall-search #q12-road-years path { stroke: #80968a; fill: none; }
 #recall-search #q12-road-years text { fill: #526b5e; text-anchor: middle; font-size: 13px; font-variant-numeric: tabular-nums; }
 #recall-search #q12-road-years .q12-current-tick text { fill: #795b0a; font-weight: 700; }
@@ -423,21 +428,23 @@ dialog::backdrop { background: #202a3099; }
 #q12-system-outlines > .is-visible { display: inline; }
 #q12-system-outlines path {
   fill: #e9f3e9;
-  stroke: #254d43;
+  stroke: currentColor;
   stroke-width: 2.4;
   stroke-linejoin: round;
   stroke-linecap: round;
   transform-box: fill-box;
   transform-origin: right bottom;
 }
-#q12-system-outlines .q12-seat-belt { fill: #28594c; stroke-width: 1.5; }
-#q12-system-outlines .q12-occupant { fill: #42665c; }
+#q12-system-outlines .q12-seat-belt { fill: currentColor; stroke-width: 1.5; }
+#q12-system-outlines .q12-occupant { fill: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   #q12-system-outlines .is-visible path { animation: q12-reveal-part .35s ease-out; }
   @keyframes q12-reveal-part { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
 }
 #recall-search .q12-system-marker { cursor: pointer; outline: none; }
 #recall-search .q12-marker-hit { fill: transparent; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; }
+#recall-search .q12-system-marker:hover .q12-marker-hit,
+#recall-search .q12-system-marker:focus-visible .q12-marker-hit { stroke: #ffffff; stroke-opacity: .8; stroke-width: 7px; filter: drop-shadow(0 0 4px #173f38); }
 #recall-search .q12-marker-disk {
   fill: #ffdf00;
   stroke: #172719;
@@ -446,6 +453,9 @@ dialog::backdrop { background: #202a3099; }
   paint-order: stroke fill;
 }
 #recall-search .q12-annual-bar { fill: #729c90; }
+#recall-search .q12-annual-bar:focus-visible, #recall-search .q12-annual-bar:hover { fill: #305d50; outline: none; }
+#recall-search #q12-year-tooltip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 8px)); max-width: min(280px, 90%); padding: .65rem .8rem; border-radius: 7px; background: #203b35; color: white; font-size: .8rem; line-height: 1.5; pointer-events: none; }
+#recall-search #q12-year-tooltip[hidden] { display: none; }
 #recall-search .q12-current-tick .q12-annual-bar { fill: #28594c; }
 #recall-search #q12-system-tooltip {
   position: absolute;
@@ -461,6 +471,7 @@ dialog::backdrop { background: #202a3099; }
 #recall-search #q12-system-tooltip[data-align="left"] { transform: translate(0, -100%); }
 #recall-search #q12-system-tooltip[data-align="right"] { transform: translate(-100%, -100%); }
 #recall-search .q12-drive-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .75rem; }
+#recall-search .q12-drive-controls[hidden] { display: none; }
 #recall-search .q12-drive-controls button { padding: .55rem .9rem; font-size: .9rem; }
 #recall-search #q12-play { min-width: 5rem; background: #28594c; border-color: #28594c; color: #fff; }
 #recall-search #q12-all-years[aria-pressed="true"] { background: #e1ebe4; border-color: #809e8d; }

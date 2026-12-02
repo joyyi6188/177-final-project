@@ -155,8 +155,25 @@ function collectModelSuggestions(records) {
 async function showRecallSearchAndCompletion() {
   const $ = selector => document.querySelector(selector);
   const query = $('#model-query'), type = $('#recall-type');
+  const manufactureYear = $('#manufacture-year');
+  // The opening sentence typically lists the affected vehicles and model years.
+  function descriptionIncludesYear(description, year) {
+    const opening = (description || '').split(/\.\s+(?=[A-Z])/)[0];
+    const pattern = /\b((?:19|20)\d{2})(?:\s*[-–—]\s*((?:19|20)\d{2}))?\b/g;
+    for (const match of opening.matchAll(pattern)) {
+      const start = Number(match[1]), end = Number(match[2] || match[1]);
+      if (year >= start && year <= end) return true;
+    }
+    return false;
+  }
+  function earliestMentionedYear(description, model) {
+    const opening = (description || '').split(/\.\s+(?=[A-Z])/)[0];
+    const index = opening.toLowerCase().indexOf(model.toLowerCase());
+    if (index < 0) return null;
+    const years = [...opening.slice(0, index).matchAll(/\b((?:19|20)\d{2})(?:\s*[-–—]\s*((?:19|20)\d{2}))?\b/g)];
+    return years.length ? Number(years[years.length - 1][1]) : null;
+  }
   const dialog = $('#recall-detail');
-  let hasSearched = false;
   const fmt = value => Number(value).toLocaleString('en-US');
   const percent = value => `${Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
   function element(tag, text, parent, className) {
@@ -170,7 +187,7 @@ async function showRecallSearchAndCompletion() {
   try {
     const records = await loadRecallRecords();
     query.disabled = false;
-    $('#search-recalls').disabled = false;
+    manufactureYear.disabled = false;
     const modelOptions = $('#model-options'), modelToggle = $('#model-toggle');
     modelToggle.disabled = false;
     function closeModels() {
@@ -181,14 +198,13 @@ async function showRecallSearchAndCompletion() {
       const host = $('#keyword-examples'); host.replaceChildren();
       function option(text,value) {
         const button = element('button', text, host); button.type = 'button';
-        button.addEventListener('click', () => { query.value = value; markPendingSearch(); query.focus(); closeModels(); });
+        button.addEventListener('click', () => { query.value = value; updateManufactureYears(); query.focus(); closeModels(); $('#recall-filters').requestSubmit(); });
       }
-      option('All models', '');
       const available = terms.filter(term => term.toLowerCase().includes(filter.toLowerCase()));
       available.forEach(term => option(term,term));
       if (!available.length) {
         const message = filter.trim()
-          ? 'No model suggestions match this text. Choose All models to clear it, then Search, or check the spelling.'
+          ? 'No model suggestions match this text. Clear the field or check the spelling.'
           : 'No listed models. Leave blank to search all vehicle recalls.';
         element('small', message, host);
       }
@@ -216,6 +232,24 @@ async function showRecallSearchAndCompletion() {
     [type].forEach(control => control.addEventListener('change', () => { updateKeywordExamples(); closeModels(); }));
     updateKeywordExamples();
     const [firstYear, lastYear] = d3.extent(records, r => +r.year);
+    function updateManufactureYears() {
+      const selected = manufactureYear.value;
+      const keywords = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const available = new Set();
+      for (const record of records) {
+        if (record.recall_type !== type.value || !keywords.every(word => (record.model_search_text || `${record.subject} ${record.description}`.toLowerCase()).includes(word))) continue;
+        const opening = (record.description || '').split(/\.\s+(?=[A-Z])/)[0];
+        for (const match of opening.matchAll(/\b((?:19|20)\d{2})(?:\s*[-–—]\s*((?:19|20)\d{2}))?\b/g)) {
+          const start = Math.max(firstYear, Number(match[1]));
+          const end = Math.min(lastYear, Number(match[2] || match[1]));
+          for (let year = start; year <= end; year++) available.add(year);
+        }
+      }
+      manufactureYear.replaceChildren(new Option('Any year', ''));
+      [...available].sort((a, b) => a - b).forEach(year => manufactureYear.add(new Option(String(year), String(year))));
+      if (available.has(Number(selected))) manufactureYear.value = selected;
+    }
+    updateManufactureYears();
     const lastDate = d3.max(records, r => r.date);
     if (!lastDate) throw new Error('The recall dataset has no report dates.');
     const endDate = new Date(lastDate + 'T00:00:00Z');
@@ -269,7 +303,23 @@ async function showRecallSearchAndCompletion() {
       .attr('class', 'q12-annual-bar').attr('y', 394);
     const overviewWidth = Math.min(34, (box.width - 48) / Math.max(1, years.length - 1) * .72);
     overviewBars.attr('width', overviewWidth).attr('x', year => overviewX(year) - overviewWidth / 2);
-    overviewBars.append('title');
+    const yearTooltip = $('#q12-year-tooltip');
+    function showYearTooltip(event, year) {
+      const groups = result?.byYear.get(year);
+      if (!groups) return;
+      yearTooltip.replaceChildren();
+      [...groups].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+        .forEach(([name, rows]) => element('div', `${name}: ${fmt(rows.length)}`, yearTooltip));
+      const sceneRect = $('.q12-road-scene').getBoundingClientRect();
+      const barRect = event.currentTarget.getBoundingClientRect();
+      yearTooltip.hidden = false;
+      const width = yearTooltip.offsetWidth;
+      yearTooltip.style.left = `${Math.max(width / 2, Math.min(sceneRect.width - width / 2, barRect.left + barRect.width / 2 - sceneRect.left))}px`;
+      yearTooltip.style.top = `${barRect.top - sceneRect.top}px`;
+    }
+    overviewBars.attr('tabindex', 0).attr('role', 'img').attr('aria-describedby', 'q12-year-tooltip')
+      .on('pointerenter', showYearTooltip).on('pointerleave', () => { yearTooltip.hidden = true; })
+      .on('focus', showYearTooltip).on('blur', () => { yearTooltip.hidden = true; });
     const history = ticks.append('g').attr('class', 'q12-history');
     const historyBars = history.append('rect').attr('class', 'q12-annual-bar')
       .attr('x', -17).attr('width', 34).attr('y', 394);
@@ -281,7 +331,7 @@ async function showRecallSearchAndCompletion() {
       const scale = d3.scaleLinear().domain([0, d3.max(totals) || 1]).range([0, 64]);
       const height = year => scale(total(year));
       historyBars.attr('height', height);
-      overviewBars.attr('height', height).select('title').text(year => `${year} · ${recallLabel(total(year))}`);
+      overviewBars.attr('height', height).attr('aria-label', year => `${year}: ${recallLabel(total(year))}`);
       totalsText.attr('y', year => 410 + height(year)).text(year => fmt(total(year)));
     }
 
@@ -310,8 +360,22 @@ async function showRecallSearchAndCompletion() {
       ['Trailer Hitches', 153, 285, 'M5-9h-17q-7 0-7-6v-4m0 0a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'],
       ['Other / Unknown', 216, 281, 'M-16-24q0-7 7-7t7 6q0 4-5 7l-2 3m0 4v1']
     ].map(([name, x, y, outline]) => ({ name, x, y, outline }));
+    const partPositions = {
+      'Visibility & Lighting': [748, 211], 'Engine': [656, 250],
+      'Steering': [586, 190], 'Seats & Restraints': [390, 211],
+      'Airbags': [495, 215], 'Brakes': [615, 318],
+      'Tires & Wheels': [278, 339], 'Suspension': [570, 320],
+      'Fuel System': [223, 270], 'Electrical': [701, 285],
+      'Equipment': [298, 205], 'Power Train': [470, 315],
+      'Vehicle Speed Control': [557, 252], 'Hybrid Propulsion System': [410, 300],
+      'Communication': [371, 155], 'Driver Assistance & Stability': [676, 190],
+      'Structure': [353, 328], 'Latches/Locks/Linkages': [323, 258],
+      'Trailer Hitches': [160, 312], 'Other / Unknown': [218, 218]
+    };
+    parts.forEach(part => { [part.x, part.y] = partPositions[part.name]; });
     const outlines = d3.select('#q12-system-outlines').selectAll('g').data(parts).join('g')
-      .attr('transform', part => `translate(${part.x} ${part.y})`);
+      .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`)
+      .style('color', (_, index) => d3.schemeTableau10[index % 10]);
     outlines.append('path').attr('d', part => part.outline);
     outlines.filter(part => part.name === 'Seats & Restraints')
       .append('path').attr('class', 'q12-seat-belt')
@@ -323,9 +387,8 @@ async function showRecallSearchAndCompletion() {
     airbag.append('path').attr('d', 'M-7-4l13-19m-6 10 13 6');
     const markers = d3.select('#q12-system-markers').selectAll('g').data(parts).join('g')
       .attr('class', 'q12-system-marker').attr('role', 'button').attr('tabindex', 0)
-      .attr('transform', part => `translate(${part.x} ${part.y})`);
-    markers.append('circle').attr('class', 'q12-marker-hit').attr('r', 15);
-    const disks = markers.append('circle').attr('class', 'q12-marker-disk');
+      .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`);
+    markers.append('path').attr('class', 'q12-marker-hit').attr('d', part => part.outline);
     const tooltip = $('#q12-system-tooltip');
 
     function countFor(part) {
@@ -355,8 +418,6 @@ async function showRecallSearchAndCompletion() {
       const reported = campaigns.filter(validRate).length;
       element('p', `${currentYear ?? 'All years'} · ${recallLabel(campaigns.length)} · ${fmt(reported)} with completion data`, content, 'detail-meta');
       const chartRoot = element('div', null, content, 'q12-simple-completion');
-      const axis = element('div', null, chartRoot, 'q12-simple-axis');
-      ['0%', '25%', '50%', '75%', '100%'].forEach(t => element('span', t, axis));
       const list = element('div', null, chartRoot, 'q12-simple-rows');
       campaigns.forEach(record => {
         const row = element('div', null, list, 'q12-simple-row');
@@ -367,6 +428,12 @@ async function showRecallSearchAndCompletion() {
           link.setAttribute('aria-label', `Official recall ${record.recall_id}: ${record.subject}`); link.title = 'Official recall record';
         }
         element('small', record.date, row);
+        const activeAdvisories = [['Do Not Drive', record.do_not_drive], ['Park Outside', record.park_outside]]
+          .filter(([, value]) => value === 'true' || value === true);
+        if (activeAdvisories.length) {
+          const advisories = element('div', null, row, 'q12-detail-advisories');
+          activeAdvisories.forEach(([label]) => element('span', label, advisories, 'is-active'));
+        }
         const plot = element('div', null, row, 'q12-simple-plot');
         const track = element('div', null, plot, 'q12-simple-track');
         if (validRate(record)) {
@@ -396,7 +463,7 @@ async function showRecallSearchAndCompletion() {
       });
 
     function nextMatchingYear() {
-      return result.years.find(year => currentYear === null || year > currentYear);
+      return result.years.find(year => year >= result.startYear && (currentYear === null || year > currentYear));
     }
     function showCounts(year) {
       currentYear = year;
@@ -404,12 +471,6 @@ async function showRecallSearchAndCompletion() {
       visibleGroups = overview ? result.byComponent : result.byYear.get(year) ?? emptyGroups;
       const peak = overview ? result.overviewPeak : result.annualPeak;
       const count = d3.sum(visibleGroups.values(), rows => rows.length);
-      const firstMatch = year === result.years[0];
-      $('#q12-year-label').textContent = firstMatch ? 'First recall in this dataset' : 'Report year';
-      $('#q12-year-readout').classList.toggle('is-first-recall', firstMatch);
-      $('#q12-current-year').textContent = year ?? 'All years';
-      const period = year === lastYear ? `through ${dateLabel({ month: 'short', day: 'numeric' })}` : 'this year';
-      $('#q12-year-count').textContent = overview ? '' : `${recallLabel(count)} ${period}`;
       slider.setAttribute('aria-valuetext', `${year ?? 'All years'}, ${recallLabel(count)}`);
       allYears.setAttribute('aria-pressed', String(overview));
       nextMatch.disabled = nextMatchingYear() === undefined;
@@ -424,40 +485,39 @@ async function showRecallSearchAndCompletion() {
         .attr('aria-disabled', part => String(!countFor(part)))
         .attr('aria-haspopup', part => countFor(part) ? 'dialog' : null)
         .attr('aria-label', part => `${part.name}, ${year ?? 'all years'}, ${recallLabel(countFor(part))}`);
-      // A fixed annual scale makes filled area proportional across every year of this search.
-      disks.attr('r', part => 18 * Math.sqrt(countFor(part) / peak));
       if (tooltipPart && countFor(tooltipPart)) showTooltip(tooltipPart);
       else hideTooltip();
     }
     function moveTo(value) {
-      position = Math.max(firstYear, Math.min(lastYear, value));
-      const year = Math.round(position);
-      const distance = ((reducedMotion.matches ? year : position) - firstYear) * yearSpacing;
+      const year = value;
+      position = result.displayYears.indexOf(year);
+      if (position < 0) return;
+      const distance = position * yearSpacing;
       rollingRoad.attr('transform', `translate(${center - distance} 0)`);
       // The tire travels the same distance as the road (radius 45 in the artwork).
       const angle = reducedMotion.matches ? 0 : distance * 180 / (Math.PI * 45);
       wheels.attr('transform', `rotate(${angle})`);
       if (currentYear !== year) {
-        slider.value = year;
+        slider.value = position;
         showCounts(year);
       }
     }
     function pause() {
       cancelAnimationFrame(animation);
       animation = null;
-      play.textContent = position === lastYear && currentYear !== null ? 'Replay' : 'Play';
+      play.textContent = result && position === result.displayYears.length - 1 && currentYear !== null ? 'Replay' : 'Play';
     }
     function startPlayback() {
-      if (!result || firstYear === lastYear || document.hidden) return;
-      if (currentYear === null || position >= lastYear || position < result.years[0]) moveTo(result.years[0]);
-      if (position === lastYear) { pause(); return; }
+      if (!result || result.displayYears.length < 2 || document.hidden) return;
+      if (currentYear === null || position >= result.displayYears.length - 1) moveTo(result.displayYears[0]);
       let previous = performance.now();
+      let elapsed = 0;
       play.textContent = 'Pause';
       function tick(now) {
-        const elapsed = Math.max(0, now - previous);
+        elapsed += Math.max(0, now - previous);
         previous = now;
-        moveTo(position + Math.min(1, elapsed / millisecondsPerYear));
-        if (position >= lastYear) pause();
+        if (elapsed >= millisecondsPerYear) { elapsed = 0; moveTo(result.displayYears[position + 1]); }
+        if (position >= result.displayYears.length - 1) pause();
         else animation = requestAnimationFrame(tick);
       }
       animation = requestAnimationFrame(tick);
@@ -470,8 +530,8 @@ async function showRecallSearchAndCompletion() {
       if (animation === null) startPlayback();
       else pause();
     });
-    slider.addEventListener('pointerdown', () => seek(slider.valueAsNumber));
-    slider.addEventListener('input', () => seek(slider.valueAsNumber));
+    slider.addEventListener('pointerdown', () => seek(result.displayYears[slider.valueAsNumber]));
+    slider.addEventListener('input', () => seek(result.displayYears[slider.valueAsNumber]));
     nextMatch.addEventListener('click', () => seek(nextMatchingYear()));
     allYears.addEventListener('click', () => {
       showCounts(null);
@@ -481,27 +541,37 @@ async function showRecallSearchAndCompletion() {
     window.addEventListener('pagehide', pause);
     reducedMotion.addEventListener('change', pause);
 
-    function markPendingSearch() {
-      $('#search-recalls').classList.toggle('q12-search-pending', hasSearched);
-    }
-    query.addEventListener('input', markPendingSearch);
+    let searchTimer;
+    query.addEventListener('input', () => {
+      updateManufactureYears();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => $('#recall-filters').requestSubmit(), 300);
+    });
+    manufactureYear.addEventListener('change', () => {
+      clearTimeout(searchTimer);
+      $('#recall-filters').requestSubmit();
+    });
     $('#recall-filters').addEventListener('submit', event => {
       event.preventDefault();
-      closeModels();
       pause();
       hideTooltip();
-      hasSearched = true;
+      yearTooltip.hidden = true;
       const model = query.value.trim();
+      const selectedYear = manufactureYear.value ? Number(manufactureYear.value) : null;
+      slider.min = selectedYear ?? firstYear;
+      $('#q12-first-year').textContent = slider.min;
       const keywords = model.toLowerCase().split(/\s+/).filter(Boolean);
-      const matched = records.filter(r => r.recall_type === type.value &&
+      const modelRecords = records.filter(r => r.recall_type === type.value &&
         keywords.every(word => (r.model_search_text || `${r.subject} ${r.description}`.toLowerCase()).includes(word)));
-      $('#model-result-title').textContent = model || 'All models';
-      $('#search-recalls').classList.remove('q12-search-pending');
-      timeline.hidden = $('#q12-year-readout').hidden = !matched.length;
+      const mentionedYears = model ? modelRecords.map(r => earliestMentionedYear(r.description, model)).filter(year => year !== null) : [];
+      const earliestYear = mentionedYears.length ? Math.min(...mentionedYears) : null;
+      const matched = modelRecords.filter(r => selectedYear === null || descriptionIncludesYear(r.description, selectedYear));
+      $('#model-result-title').textContent = `${selectedYear ? `${selectedYear} ` : ''}${model || 'All models'}`;
+      timeline.hidden = !matched.length;
       currentYear = null;
       if (!matched.length) {
         result = null;
-        $('#search-status').textContent = 'No matching vehicle recalls. Try another model or choose All models.';
+        $('#search-status').textContent = 'No matching vehicle recalls. Try another model or year.';
         return;
       }
       // Group once on Search. Playback only reads the selected year's campaigns.
@@ -510,14 +580,32 @@ async function showRecallSearchAndCompletion() {
       const largestGroup = groups => d3.max(groups.values(), rows => rows.length);
       result = {
         byYear, byComponent, years: [...byYear.keys()].sort((a, b) => a - b),
+        startYear: selectedYear ?? Math.max(firstYear, Math.min(lastYear, earliestYear ?? Math.min(...byYear.keys()))),
         annualPeak: d3.max(byYear.values(), largestGroup), overviewPeak: largestGroup(byComponent)
       };
-      $('#search-status').textContent = `${recallLabel(matched.length)} in total · First reported in ${result.years[0]}`;
+      result.displayYears = result.years;
+      result.startYear = result.displayYears[0];
+      slider.min = 0;
+      slider.max = result.displayYears.length - 1;
+      slider.disabled = play.disabled = result.displayYears.length < 2;
+      $('#q12-first-year').textContent = result.startYear;
+      $('#q12-last-year').textContent = result.displayYears[result.displayYears.length - 1];
+      ticks.attr('display', year => result.displayYears.includes(year) ? null : 'none')
+        .attr('transform', year => `translate(${result.displayYears.indexOf(year) * yearSpacing} 0)`);
+      overviewTicks.attr('display', 'none');
+      const graphX = d3.scalePoint().domain(result.years).range([box.x + 35, box.x + box.width - 35]).padding(.5);
+      const barWidth = Math.min(34, (box.width - 70) / Math.max(1, result.years.length) * .7);
+      overviewBars.attr('display', year => result.years.includes(year) ? null : 'none')
+        .attr('width', barWidth).attr('x', year => result.years.includes(year) ? graphX(year) - barWidth / 2 : 0);
+      overviewRoad.selectAll('.q12-report-year-label').data(result.years).join('text')
+        .attr('class', 'q12-report-year-label').attr('x', year => graphX(year)).attr('y', 385)
+        .attr('text-anchor', 'end').attr('transform', year => `rotate(-55 ${graphX(year)} 385)`)
+        .text(String);
+      $('#search-status').textContent = `${recallLabel(matched.length)} in total · ${model ? `Earliest year mentioned: ${earliestYear ?? 'unknown'} · ` : ''}First reported in ${result.years[0]}`;
       drawAnnualTotals(byYear);
-      seek(result.years[0]);
-      $('.q12-explorer-card').scrollIntoView({ block: 'nearest' });
+      showCounts(null);
     });
-    $('#search-status').textContent = 'Choose a model, or search all vehicles.';
+    $('#search-status').textContent = 'Choose or type a model to see recalls.';
   } catch (error) {
     $('#search-status').textContent = 'Unable to load recall records. Serve this project with Live Server or python3 -m http.server 8000, then reload.';
     console.error('Recall explorer:', error);
