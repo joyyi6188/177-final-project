@@ -79,7 +79,7 @@ async function showTrend() {
       paths.attr('d', group => line(years.filter(y => y <= year).map(y => ({ year: y, count: lookup.get(group)?.get(y) || 0 }))));
       const groups = leaders.map(group => ({ group, count: lookup.get(group)?.get(year) || 0 }));
       const items = chart.selectAll('.year-bubble').data(groups, d => d.group).join(enter => { const item = enter.append('div').attr('class', 'year-bubble'); item.append('strong'); item.append('span'); return item; }, update => update, exit => exit.remove()).order();
-      items.style('--size', d => `${Math.round(55 + 200 * Math.sqrt(d.count / allMax))}px`).style('--bubble-color', d => colors(d.group)).attr('aria-label', d => `${d.group}: ${d.count} recall campaigns in ${year}`);
+      items.style('--size', d => `${Math.round(105 + 150 * Math.sqrt(d.count / allMax))}px`).style('--bubble-color', d => colors(d.group)).attr('aria-label', d => `${d.group}: ${d.count} recall campaigns in ${year}`);
       items.select('strong').text(d => d.count.toLocaleString()); items.select('span').text(d => d.group);
     }
     slider.min = d3.min(rows, d => d.year); slider.max = d3.max(rows, d => d.year); slider.value = slider.min;

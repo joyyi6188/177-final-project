@@ -405,6 +405,10 @@ async function showRecallSearchAndCompletion() {
     function countFor(part) {
       return visibleGroups.get(part.name)?.length ?? 0;
     }
+    function hasAdvisory(part) {
+      return (visibleGroups.get(part.name) ?? []).some(record =>
+        [record.do_not_drive, record.park_outside].some(value => value === 'true' || value === true));
+    }
     function openComponent(name) {
       pause();
       const validRate = record => record.completion_rate_status === 'reported' && record.completion_rate !== '' && Number.isFinite(+record.completion_rate) && +record.completion_rate >= 0 && +record.completion_rate <= 100;
@@ -483,11 +487,12 @@ async function showRecallSearchAndCompletion() {
         badge.select('rect').attr('x', -width / 2).attr('width', width);
         badge.select('text').text(label);
       });
+      countBadges.classed('has-advisory', hasAdvisory);
       markers.attr('display', part => countFor(part) ? null : 'none')
         .attr('tabindex', part => countFor(part) ? 0 : -1)
         .attr('aria-disabled', part => String(!countFor(part)))
         .attr('aria-haspopup', part => countFor(part) ? 'dialog' : null)
-        .attr('aria-label', part => `${part.name}, ${year ?? 'all years'}, ${recallLabel(countFor(part))}`);
+        .attr('aria-label', part => `${part.name}, ${year ?? 'all years'}, ${recallLabel(countFor(part))}${hasAdvisory(part) ? ', includes Do Not Drive or Park Outside advisory' : ''}`);
     }
     function moveTo(value) {
       const year = value;

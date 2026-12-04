@@ -378,11 +378,12 @@ dialog::backdrop { background: #202a3099; }
 #recall-search .q12-filter-compatibility[hidden] { display: none; }
 
 
-#recall-search .q12-brief-note { font-size: .8rem; color: #52625e; margin: 1.1rem 0; }
+#recall-search .q12-brief-note { font-size: .8rem; color: #52625e; margin: .5rem 0; }
+#recall-search .q12-brief-note + .q12-explorer-card { margin-top: .5rem; }
 #search-recalls.q12-search-pending { box-shadow: 0 0 0 3px #bca24a55; }
 
 /* The year ruler meets the wheels in the same coordinate system as the component map. */
-#recall-search .search-controls { grid-template-columns: minmax(0, 1fr) auto; max-width: 740px; }
+#recall-search .search-controls { grid-template-columns: minmax(0, 1fr) auto; max-width: 740px; margin-top: .75rem; }
 #recall-search .q12-explorer-card {
   margin-top: 1.5rem;
   padding: clamp(.65rem, 1.5vw, 1.25rem);
@@ -448,8 +449,11 @@ dialog::backdrop { background: #202a3099; }
 #recall-search .q12-system-marker { cursor: pointer; outline: none; }
 #recall-search .q12-recall-badge rect { fill: #ffcf43; stroke: #513800; stroke-width: 1.5; }
 #recall-search .q12-recall-badge text { fill: #302300; font: bold 12px system-ui, sans-serif; }
+#recall-search .q12-recall-badge.has-advisory rect { fill: #b42318; stroke: #6b1711; }
+#recall-search .q12-recall-badge.has-advisory text { fill: #fff; }
 #recall-search .q12-count-key { display: inline-flex; align-items: center; gap: .4rem; }
 #recall-search .q12-count-key b { border: 1px solid #513800; border-radius: 1em; background: #ffcf43; color: #302300; padding-inline: .35em; }
+#recall-search .q12-count-key b.q12-advisory-key { background: #b42318; border-color: #6b1711; color: #fff; }
 #recall-search .q12-marker-hit { fill: transparent; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; }
 #recall-search .q12-system-marker:hover .q12-marker-hit,
 #recall-search .q12-system-marker:focus-visible .q12-marker-hit { stroke: #fff; stroke-opacity: .7; stroke-width: 2px; filter: drop-shadow(0 0 4px #173f38); }
