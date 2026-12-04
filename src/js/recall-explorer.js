@@ -335,15 +335,15 @@ async function showRecallSearchAndCompletion() {
     }
 
     // Each outline is drawn relative to its recall dot on the right-facing cutaway.
-    // One front-facing seat represents the Seats & Restraints category.
-    const seatProfile = 'M-9-68q0-5 5-5h10q5 0 5 5v8H-9z M-18-29l2-23q1-6 7-6H12q6 0 7 6l2 23v8h-39z M-20-22q20-5 42 0l2 7q1 4-4 4h-38q-5 0-4-4z';
+    // Side profile: the reclined back is on the left, with the cushion extending toward the headlights.
+    const seatProfile = 'M-24-62q-1-4 3-5l7-1q4 0 5 4l1 7-14 2z M-22-50q-1-5 4-6l5-1q5 0 6 5l9 29 19-2q9-1 10 6l1 5q0 4-5 4H-5q-4 0-5-4z M-4-10v5h28';
     const parts = [
       ['Visibility & Lighting', 718, 246, 'M-22-30q-20 10 0 21h9q7-10 0-21z M-20-26q4 6 0 13 M-5-29l21-7m-20 16h23m-24 8 21 7'],
       ['Engine', 639, 248, 'M-28-32h9l5-6H6v5h9v9h6v14h-9l-5 5h-24l-7-9h-4z M-11-43H3m-7 0v5m-28 11v13 M-16-26h19m-15 5H3'],
       ['Steering', 548, 189, 'M-11-13a18 18 0 1 1 0-36 18 18 0 1 1 0 36z M-11-17a14 14 0 1 0 0-28 14 14 0 1 0 0 28z M-25-34l10 2h8l10-2-1 5-9 2-2 10h-4l-2-10-9-2z'],
       ['Seats & Restraints', 387, 240, seatProfile],
       ['Airbags', 535, 209, 'M-4-8l-9-4c-12 6-24 2-29-7-6-12-1-25 9-29 10-5 22-1 27 8 4 7 4 15 1 21l6 5z'],
-      ['Brakes', 599, 298, 'M-8-5a12 12 0 1 1 11-20l-6 5a5 5 0 1 0-5 9z M0-24l6-2 4 8-6 4z'],
+      ['Brakes', 599, 298, 'M-19 0a19 19 0 1 0 38 0 19 19 0 1 0-38 0z M-6 0a6 6 0 1 1 12 0 6 6 0 1 1-12 0z M-12-8l2-3m-2 17 2 3m11 5 3-1'],
       ['Tires & Wheels', 247, 330, 'M-9-6a12 12 0 1 1 0-24 12 12 0 0 1 0 24z M-9-12a6 6 0 1 1 0-12 6 6 0 0 1 0 12z'],
       ['Suspension', 576, 281, 'M-13-40v7l10 3-20 5 20 5-20 5 20 5-10 3v6 M-19-40h12m-12 39h12'],
       ['Fuel System', 315, 271, 'M-28-26h25l8 6v13q0 3-4 3h-25q-4 0-4-4z M-4-26v-6l10-5 2 5-8 4v5 M-12-22q-7 9-6 12 2 5 7 3 6-2-1-15z'],
@@ -360,10 +360,10 @@ async function showRecallSearchAndCompletion() {
       ['Other / Unknown', 216, 281, 'M-16-24q0-7 7-7t7 6q0 4-5 7l-2 3m0 4v1']
     ].map(([name, x, y, outline]) => ({ name, x, y, outline }));
     const partPositions = {
-      'Visibility & Lighting': [748, 211], 'Engine': [656, 250],
+      'Visibility & Lighting': [723, 258], 'Engine': [656, 250],
       'Steering': [540, 207], 'Seats & Restraints': [390, 211],
-      'Airbags': [495, 215], 'Brakes': [615, 318],
-      'Tires & Wheels': [278, 339], 'Suspension': [570, 320],
+      'Airbags': [495, 215], 'Brakes': [619, 322],
+      'Tires & Wheels': [279, 340], 'Suspension': [570, 320],
       'Fuel System': [223, 270], 'Electrical': [701, 285],
       'Equipment': [298, 205], 'Power Train': [470, 315],
       'Vehicle Speed Control': [557, 252], 'Hybrid Propulsion System': [410, 300],
@@ -372,22 +372,35 @@ async function showRecallSearchAndCompletion() {
       'Trailer Hitches': [160, 312], 'Other / Unknown': [218, 218]
     };
     parts.forEach(part => { [part.x, part.y] = partPositions[part.name]; });
+    const iconTransform = part => `translate(${part.x} ${part.y}) scale(.94)`;
     const outlines = d3.select('#q12-system-outlines').selectAll('g').data(parts).join('g')
-      .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`)
-      .style('color', (part, index) => ({ 'Brakes': '#963b24', 'Tires & Wheels': '#49357c' }[part.name] ?? d3.schemeTableau10[index % 10]));
+      .attr('transform', iconTransform)
+      .style('color', part => ({ Airbags: '#88350f', Brakes: '#842e20', 'Tires & Wheels': '#49357c' }[part.name] ?? '#163e39'));
     outlines.append('path').attr('d', part => part.outline);
+    outlines.filter(part => part.name === 'Equipment').select('path').attr('class', 'q12-equipment-icon');
+    outlines.filter(part => part.name === 'Fuel System').select('path').attr('class', 'q12-fuel-icon');
     outlines.filter(part => part.name === 'Seats & Restraints')
       .append('path').attr('class', 'q12-seat-belt')
-      .attr('d', 'M-13-55l3-2 27 31-4 3z M12-24l6-5 4 5-6 5z');
+      .attr('d', 'M-16-52l3-1 19 27-3 2z M1-24l6-4 3 5-6 4z');
+    outlines.filter(part => part.name === 'Brakes').append('path')
+      .attr('class', 'q12-brake-caliper').attr('d', 'M7-19q14 2 15 17l-7 1q-1-9-10-11z');
     // A seated occupant and angled steering wheel give the inflated bag context.
     const airbag = outlines.filter(part => part.name === 'Airbags');
+    airbag.select('path').attr('class', 'q12-inflated-bag');
     airbag.append('path').attr('class', 'q12-occupant')
       .attr('d', 'M-56-37a8 8 0 1 0 0-16 8 8 0 1 0 0 16z M-57-33q6-2 9 5l6 14h12v7h-18q-4-1-6-6l-6-12q-3-5 3-8z');
     airbag.append('path').attr('d', 'M-7-4l13-19m-6 10 13 6');
     const markers = d3.select('#q12-system-markers').selectAll('g').data(parts).join('g')
       .attr('class', 'q12-system-marker').attr('role', 'button').attr('tabindex', 0)
-      .attr('transform', part => `translate(${part.x} ${part.y}) scale(.65)`);
+      .attr('transform', iconTransform);
+    markers.append('title').text(part => part.name);
+    markers.filter(part => part.name === 'Airbags').append('rect')
+      .attr('x', -65).attr('y', -55).attr('width', 80).attr('height', 55).attr('fill', 'transparent');
     markers.append('path').attr('class', 'q12-marker-hit').attr('d', part => part.outline);
+
+    const countBadges = markers.append('g').attr('class', 'q12-recall-badge');
+    countBadges.append('rect').attr('y', -1).attr('height', 16).attr('rx', 8);
+    countBadges.append('text').attr('y', 11).attr('text-anchor', 'middle');
 
     function countFor(part) {
       return visibleGroups.get(part.name)?.length ?? 0;
@@ -463,6 +476,13 @@ async function showRecallSearchAndCompletion() {
       ticks.classed('q12-current-tick', tick => tick === year);
       history.attr('display', tick => !overview && tick <= year ? null : 'none');
       outlines.classed('is-visible', part => countFor(part) > 0);
+      countBadges.each(function(part) {
+        const label = fmt(countFor(part));
+        const width = Math.max(18, label.length * 8 + 8);
+        const badge = d3.select(this);
+        badge.select('rect').attr('x', -width / 2).attr('width', width);
+        badge.select('text').text(label);
+      });
       markers.attr('display', part => countFor(part) ? null : 'none')
         .attr('tabindex', part => countFor(part) ? 0 : -1)
         .attr('aria-disabled', part => String(!countFor(part)))
@@ -577,9 +597,12 @@ async function showRecallSearchAndCompletion() {
       const barWidth = Math.min(34, (box.width - 70) / Math.max(1, result.years.length) * .7);
       overviewBars.attr('display', year => result.years.includes(year) ? null : 'none')
         .attr('width', barWidth).attr('x', year => result.years.includes(year) ? graphX(year) - barWidth / 2 : 0);
-      overviewRoad.selectAll('.q12-report-year-label').data(result.years).join('text')
+      // Keep horizontal labels legible while retaining a bar for every report year.
+      const labelStride = Math.max(1, Math.ceil(58 / graphX.step()));
+      const labelYears = result.years.filter((_, index) => index % labelStride === 0);
+      overviewRoad.selectAll('.q12-report-year-label').data(labelYears).join('text')
         .attr('class', 'q12-report-year-label').attr('x', year => graphX(year)).attr('y', 378)
-        .attr('text-anchor', 'start').attr('transform', year => `rotate(-55 ${graphX(year)} 378)`)
+        .attr('text-anchor', 'middle')
         .text(String);
       $('#search-status').textContent = `${recallLabel(matched.length)} in total · First reported in ${result.years[0]}`;
       drawAnnualTotals(byYear);
