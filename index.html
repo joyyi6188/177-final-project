@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recall Explorer</title><link rel="stylesheet" href="src/css/styles.css"><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script><script src="src/js/recall-explorer.js" defer></script><script src="src/js/main.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoRecall Explorer</title><link rel="stylesheet" href="src/css/styles.css"><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script><script src="src/js/recall-explorer.js" defer></script><script src="src/js/main.js" defer></script></head>
 <body><main id="top">
+<h1 class="page-title">AutoRecall Explorer</h1>
 <div class="visualization-grid">
 <section id="trends"><p class="eyebrow">THE LONG VIEW</p><h2>Recall reports over time</h2><p>Compare the six most frequently recalled component groups and the total across all groups.</p><div class="controls"><label for="trend-model">Model</label><select id="trend-model"><option value="">All models</option></select><button id="play-years" type="button">Play timeline</button><label for="start-year">Year: <output id="year-value">1966</output></label><input id="start-year" type="range" min="1966" max="2026" value="1966" step="1"></div><p class="trend-model-note">Model matches are based on recall text, not verified vehicle eligibility; the list is limited to reviewed examples.</p><div class="trend-overlay"><div id="trend-lines"></div><div id="trend" aria-live="polite"></div></div></section>
 <section id="recall-search">
