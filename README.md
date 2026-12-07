@@ -21,8 +21,7 @@ An interactive NHTSA recall explorer for COMP177, intended for vehicle owners, b
 │   └── design/            # Sketches and interaction designs
 ├── submission/
 │   └── video/             # Video script and recording notes
-├── FinalProject.pdf       # Assignment requirements
-└── plan.md                # Milestones and deliverable checklist
+└── FinalProject.pdf       # Assignment requirements
 ```
 
 ## Run locally
@@ -42,8 +41,6 @@ Open http://localhost:8000. No build step or dependencies are required for this 
 - Dataset: `data/raw/export.csv`, an NHTSA recall export covering 1966 through October 29, 2026 (partial year).
 - Live demo: TBD
 - Video: TBD
-
-See [plan.md](plan.md) for the implementation and submission checklist.
 
 ## Explore the four questions
 

@@ -15,7 +15,6 @@
 - 目标用户：车主、购车者、经销商；部分趋势分析也面向研究者。
 - 仓库：[177-final-project](https://github.com/joyyi6188/177-final-project)。
 - 作业原文：`FinalProject.pdf`。
-- 项目计划：`plan.md`。
 
 | 问题 | 负责人 | 当前实现 |
 | --- | --- | --- |
@@ -52,7 +51,6 @@ data/processed/manufacturers.csv  制造商及活动数量
 data/processed/quality_report.json 数据质量统计
 data/processed/README.md           数据字段和使用说明
 docs/design/README.md              设计记录位置
-plan.md                            分工、设计候选和交互计划
 README.md                          基本运行说明
 submission/                        最终提交与视频材料说明
 ```
