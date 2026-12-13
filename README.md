@@ -1,60 +1,58 @@
-# COMP177 Final Project
+# AutoRecall Explorer
 
-An interactive NHTSA recall explorer for COMP177, intended for vehicle owners, buyers, and dealers.
-
-## Project structure
-
-```text
-.
-├── index.html              # Web app entry point
-├── src/
-│   ├── css/styles.css      # App styles
-│   └── js/
-│       ├── main.js         # App initialization
-│       └── components/     # Visualization components
-├── assets/images/         # Images and other visual assets
-├── data/
-│   ├── raw/               # Original source data
-│   └── processed/         # Browser-ready data
-├── scripts/               # Reproducible data preparation
-├── docs/
-│   └── design/            # Sketches and interaction designs
-├── submission/
-│   └── video/             # Video script and recording notes
-└── FinalProject.pdf       # Assignment requirements
-```
+An interactive COMP 177 visualization of NHTSA recall campaigns. It helps vehicle owners and prospective buyers explore recall reports by model text, model year, report year, and component. It is a research and discovery tool—not a VIN-eligibility checker.
 
 ## Run locally
 
-From the project root, run:
+This is a static site with no install or build step. From the project root, start a local server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. No build step or dependencies are required for this starter.
+Then open [http://localhost:8000](http://localhost:8000). Serving the files over HTTP is required because the app loads CSV data in the browser. An internet connection is also needed for the D3 CDN and web fonts.
 
-## Project details
+## Data
 
-- Intended audience: vehicle owners, buyers, and dealers.
-- Questions: manufacturer/model-description recall search; lowest reported completion rates; component recall trends; explicit safety advisories.
-- Dataset: `data/raw/export.csv`, an NHTSA recall export covering 1966 through October 29, 2026 (partial year).
-- Live demo: TBD
-- Video: TBD
+The source file, [`data/raw/export.csv`](data/raw/export.csv), is an NHTSA recall export with one row per recall campaign. The prepared dataset contains **30,428 campaigns**, reported from **1966-01-19 through 2026-10-29**. 2026 is partial and should not be compared as a complete year.
 
-## Explore the four questions
+The preprocessing script preserves every source row and produces browser-ready files in `data/processed/`. Key interpretation notes:
 
-- **Find recalls (Q1):** choose a manufacturer, enter model/description keywords, and select a product type. A yearly bar chart shows matching campaigns; select a year to narrow the results. Results are paginated, with eight campaigns per page. Select a campaign to read its details and open the official NHTSA link. Text search does not confirm VIN eligibility.
-- **Completion (Q2):** the same selections update a lowest-10/20 reported completion-rate dot ranking. Select a row for details. Missing and invalid rates are counted separately and excluded from the ranking; 0% is valid. Use Clear year selection or Reset filters to broaden the results.
-- **Trends (Q3):** Weiwei's existing year slider/playback, component lines, and bubbles retain their original behavior.
-- **Advisories (Q4):** Weiwei's existing advisory selector and component/year heatmap retain their original behavior.
+- A campaign is not an individual vehicle; potentially affected-vehicle counts may overlap across campaigns.
+- Completion rates are campaign-level reported remedy-completion rates, not a repair-status result for a specific vehicle. Missing and invalid rates are shown as such.
+- Component groups are project-defined convenience categories; the original component value is retained in the prepared data.
+- “Do Not Drive” and “Park Outside” labels reflect flags in the export. Their absence does not indicate safety.
 
-The Q1/Q2 filters apply to those two sections; Q3/Q4 currently retain their independent controls. All four are in the same page and share its typography, colors, and content width. Q1/Q2 and Q4 reuse a single CSV request.
+See [`data/processed/README.md`](data/processed/README.md) for field-level documentation, processing rules, validation totals, and additional limitations.
 
-Q1/Q2 logic lives in `src/js/recall-explorer.js`, alongside the existing `src/js/main.js`; styles stay in `src/css/styles.css`. No framework or build step was added. Internet access is needed for the existing D3 CDN and web fonts.
+## Regenerate prepared data
 
-Regenerate data with:
+The project uses only Python’s standard library for preprocessing:
 
 ```sh
 python3 scripts/prepare_recalls.py data/raw/export.csv --out data/processed
 ```
+
+This command never overwrites the source export. Review the generated `quality_report.json` after replacing the input data.
+
+## Project layout
+
+```text
+.
+├── index.html                   # Static application entry point
+├── src/
+│   ├── css/styles.css            # Responsive styles and visualization design
+│   └── js/
+│       ├── main.js               # Component-trend visualization
+│       └── recall-explorer.js    # Search, vehicle timeline, and detail dialog
+├── data/
+│   ├── raw/export.csv            # Original NHTSA export
+│   └── processed/                # Generated CSVs and quality report
+├── scripts/prepare_recalls.py    # Reproducible preprocessing
+├── docs/design/                  # Design notes and sketches
+└── FinalProject.pdf              # Course assignment brief
+```
+
+## Technology
+
+Vanilla HTML, CSS, and JavaScript with [D3.js](https://d3js.org/) v7. No framework, package manager, or build pipeline is required.
